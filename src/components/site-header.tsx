@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu } from "lucide-react";
 
 import logo from "@/assets/brand/logo-dark.png";
+import logoLight from "@/assets/brand/logo-light.png";
 import codePhoto from "@/assets/photos/code.jpg";
 import columnsPhoto from "@/assets/photos/columns.jpg";
 import earthPhoto from "@/assets/photos/earth.jpg";
@@ -120,14 +121,16 @@ export function SiteHeader() {
         >
           <div
             className={cn(
-              "flex h-16 items-center justify-between gap-6 rounded-lg border bg-white pl-5 pr-3 transition-shadow duration-300",
+              // Clear over the dark page tops so it reads as part of them; once the
+              // page scrolls or a menu opens, it gains a dark glass ground to stay legible.
+              "on-dark flex h-16 items-center justify-between gap-6 rounded-lg border pl-5 pr-3 text-white transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300",
               scrolled || open
-                ? "border-line shadow-[0_10px_30px_-12px_rgb(10_22_36/0.35)]"
-                : "border-white/60 shadow-[0_6px_24px_-14px_rgb(10_22_36/0.5)]",
+                ? "border-white/10 bg-ink/85 shadow-[0_12px_32px_-14px_rgb(0_0_0/0.6)] backdrop-blur-md"
+                : "border-transparent bg-transparent",
             )}
           >
             <Link href="/" className="flex shrink-0 items-center" aria-label={`${v2Site.name} home`}>
-              <Image src={logo} alt={v2Site.legalName} width={140} height={36} priority />
+              <Image src={logoLight} alt={v2Site.legalName} width={140} height={36} priority />
             </Link>
 
             <nav aria-label="Main" className="hidden lg:block">
@@ -147,16 +150,16 @@ export function SiteHeader() {
                           setOpen(group.key);
                         }}
                         className={cn(
-                          "relative flex h-11 items-center gap-1 whitespace-nowrap rounded-md px-2.5 text-[0.9rem] font-semibold text-ink transition-colors xl:gap-1.5 xl:px-3.5 xl:text-[0.95rem]",
+                          "relative flex h-11 items-center gap-1 whitespace-nowrap rounded-md px-2.5 text-[0.9rem] font-semibold text-white/90 transition-colors hover:text-white xl:gap-1.5 xl:px-3.5 xl:text-[0.95rem]",
                           "after:absolute after:inset-x-3.5 after:-bottom-[11px] after:h-[3px] after:origin-left after:rounded-full after:bg-signal after:transition-transform after:duration-300",
-                          isOpen ? "bg-mist after:scale-x-100" : "after:scale-x-0 hover:bg-mist",
+                          isOpen ? "bg-white/10 text-white after:scale-x-100" : "after:scale-x-0 hover:bg-white/10",
                         )}
                       >
                         {group.label}
                         <ChevronDown
                           aria-hidden
                           className={cn(
-                            "size-4 text-steel transition-transform duration-300",
+                            "size-4 text-white/60 transition-transform duration-300",
                             isOpen && "rotate-180",
                           )}
                         />
@@ -169,7 +172,7 @@ export function SiteHeader() {
                     <Link
                       href={link.href}
                       onMouseEnter={() => setOpen(null)}
-                      className="flex h-11 items-center whitespace-nowrap rounded-md px-2.5 text-[0.9rem] font-semibold text-ink transition-colors hover:bg-mist xl:px-3.5 xl:text-[0.95rem]"
+                      className="flex h-11 items-center whitespace-nowrap rounded-md px-2.5 text-[0.9rem] font-semibold text-white/90 transition-colors hover:bg-white/10 hover:text-white xl:px-3.5 xl:text-[0.95rem]"
                     >
                       {link.label}
                     </Link>
@@ -181,15 +184,15 @@ export function SiteHeader() {
             <div className="flex items-center gap-2">
               <Link
                 href={contactHref}
-                className="btn btn-ink hidden min-h-11 px-4 py-2 text-[0.95rem] sm:inline-flex xl:px-5"
+                className="btn btn-signal hidden min-h-11 px-4 py-2 text-[0.95rem] sm:inline-flex xl:px-5"
               >
-                Contact us
+                Contact Us
                 <ArrowRight aria-hidden className="size-4" />
               </Link>
 
               <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
                 <SheetTrigger
-                  className="flex size-11 items-center justify-center rounded-md text-ink transition-colors hover:bg-mist lg:hidden"
+                  className="flex size-11 items-center justify-center rounded-md text-white transition-colors hover:bg-white/10 lg:hidden"
                   aria-label="Open menu"
                 >
                   <Menu aria-hidden className="size-6" />
@@ -360,7 +363,7 @@ function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
 
       <div className="shrink-0 space-y-4 bg-mist p-5">
         <Link href={contactHref} onClick={onNavigate} className="btn btn-ink w-full">
-          Contact us
+          Contact Us
           <ArrowRight aria-hidden className="size-4" />
         </Link>
         <p className="text-sm text-steel">

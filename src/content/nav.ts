@@ -29,7 +29,12 @@ const shortNotes: Record<string, string> = {
   "emerging-technologies": "Evaluation, prototypes and automation",
 };
 
-export const navGroups: NavGroup[] = [
+/**
+ * The menu groups, in the order the client set on 1 Dec 2026: About Us,
+ * Capabilities, Contract Vehicles, Who We Serve, then Careers and Contact Us
+ * (navPlain and the header button). The labels are the client's wording.
+ */
+const groups: NavGroup[] = [
   {
     key: "capabilities",
     label: "Capabilities",
@@ -49,7 +54,7 @@ export const navGroups: NavGroup[] = [
   },
   {
     key: "who-we-serve",
-    label: "Who we serve",
+    label: "Who We Serve",
     href: "/who-we-serve",
     intro: "Federal, state and local agencies, defense programs, health systems and regulated industry.",
     overview: "All sectors",
@@ -66,7 +71,7 @@ export const navGroups: NavGroup[] = [
   },
   {
     key: "contract-vehicles",
-    label: "Contract vehicles",
+    label: "Contract Vehicles",
     href: "/contract-vehicles",
     intro: "Two contract vehicles: NASA SEWP VI for IT mission-based services, and the GSA Multiple Award Schedule.",
     overview: "Compare both vehicles",
@@ -83,15 +88,15 @@ export const navGroups: NavGroup[] = [
   },
   {
     key: "company",
-    label: "Company",
+    label: "About Us",
     href: "/about",
     intro: "A technology and consulting company in Chantilly, Virginia, serving clients since 2008.",
     overview: "About Tanvi IT",
     columns: [
       {
-        heading: "Company",
+        heading: "About Tanvi IT",
         links: [
-          { label: "About us", href: "/about", note: "Our story and approach" },
+          { label: "Our story", href: "/about", note: "Who we are and how we work" },
           { label: "Leadership", href: "/about#leadership", note: "The people who run the company" },
           {
             label: "Certifications",
@@ -109,6 +114,9 @@ export const navGroups: NavGroup[] = [
     ],
   },
 ];
+
+const order = ["company", "capabilities", "contract-vehicles", "who-we-serve"];
+export const navGroups: NavGroup[] = order.map((key) => groups.find((group) => group.key === key)!);
 
 /** Plain links that sit beside the groups in the header. */
 export const navPlain: NavLink[] = [{ label: "Careers", href: "/careers" }];
