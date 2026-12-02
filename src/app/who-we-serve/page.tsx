@@ -27,6 +27,10 @@ export const metadata: Metadata = {
  */
 export default function WhoWeServePage() {
   const customers = customerGroups.flatMap((group) => group.customers);
+  const delivered = (sector: (typeof sectorTabs)[number]) =>
+    (("customers" in sector && sector.customers) || [])
+      .map((name) => customers.find((customer) => customer.name === name))
+      .filter((customer): customer is (typeof customers)[number] => customer !== undefined);
 
   return (
     <>
@@ -54,7 +58,6 @@ export default function WhoWeServePage() {
               >
                 <span className="kicker max-sm:text-xs">{sector.eyebrow}</span>
                 <span className="display mt-2 text-lg leading-tight sm:text-2xl">{sector.tab}</span>
-                <span className="mt-3 leading-relaxed text-steel max-sm:hidden">{sector.title}</span>
                 <span
                   aria-hidden
                   className="mt-auto flex items-center gap-2 pt-4 text-sm font-semibold text-federal sm:pt-5 sm:text-[0.95rem]"
@@ -107,6 +110,19 @@ export default function WhoWeServePage() {
                       </li>
                     ))}
                   </ul>
+                ) : null}
+                {delivered(sector).length ? (
+                  <div className="mt-6 flex max-w-[42rem] items-start gap-4 border-l-[3px] border-signal py-1 pl-4">
+                    <p className="shrink-0 whitespace-nowrap pt-0.5 text-sm font-semibold text-steel">Delivered for</p>
+                    <ul className="space-y-1">
+                      {delivered(sector).map((customer) => (
+                        <li key={customer.name}>
+                          <span className="display text-lg">{customer.name}</span>
+                          {customer.detail ? <span className="text-steel">: {customer.detail}</span> : null}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ) : null}
                 <div className="mt-6">
                   <TextLink href={`/contact#${sector.key === "commercial" ? "commercial" : "government"}`}>

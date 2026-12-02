@@ -755,6 +755,10 @@ export const sectorTabs = [
       "Healthcare programs depend on secure and reliable information exchange across systems. We build the integrations, protections and interfaces that enable secure, interoperable information exchange across departments and healthcare providers.",
     image: v2Images.health,
     industrySlugs: ["healthcare"],
+    // Customers shown as this sector's "Delivered for" evidence, by name
+    // from customerGroups. Add others as the client confirms which sector
+    // each engagement belongs to.
+    customers: ["MHBE"],
   },
   {
     key: "commercial",
