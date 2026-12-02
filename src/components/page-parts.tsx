@@ -40,11 +40,13 @@ export function PageHero({
             priority
             placeholder="blur"
             sizes="100vw"
-            className="-z-10 object-cover opacity-60"
+            className="-z-10 object-cover opacity-90"
           />
+          {/* Dark behind the text, clear on the right, so the photograph reads
+              as a picture rather than texture. Phones get an even wash. */}
           <div
             aria-hidden
-            className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(10_22_36/0.95)_0%,rgb(10_22_36/0.82)_45%,rgb(10_22_36/0.4)_100%)] max-lg:bg-ink/80"
+            className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(10_22_36/0.94)_0%,rgb(10_22_36/0.84)_38%,rgb(10_22_36/0.35)_70%,rgb(10_22_36/0.12)_100%)] max-lg:bg-ink/75"
           />
         </>
       ) : null}
@@ -154,7 +156,12 @@ export function SectionHeading({
   );
 }
 
-/** A real sequence: numbered, with a line joining the steps. */
+/**
+ * A real sequence, as rows: number, step, description. Rows keep every
+ * description at a readable width at any screen size, where columns
+ * squeezed them to a few words per line. The list itself carries the order
+ * for screen readers, so the drawn number is hidden from them.
+ */
 export function Steps({
   steps,
   className,
@@ -163,15 +170,20 @@ export function Steps({
   className?: string;
 }) {
   return (
-    <ol className={cn("grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-[repeat(var(--n),minmax(0,1fr))]", className)} style={{ "--n": steps.length } as React.CSSProperties}>
+    <ol className={cn("border-b border-line [.on-dark_&]:border-white/20", className)}>
       {steps.map((item, index) => (
-        <li key={item.step} className="relative border-t border-line pt-6 [.on-dark_&]:border-white/20">
-          <span aria-hidden className="absolute -top-px left-0 h-[3px] w-12 bg-signal" />
-          <span className="display text-sm text-steel [.on-dark_&]:text-signal">
-            Step {index + 1}
+        <li
+          key={item.step}
+          className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-x-5 gap-y-1.5 border-t border-line py-6 sm:grid-cols-[2.75rem_minmax(0,12rem)_minmax(0,1fr)] sm:gap-x-8 [.on-dark_&]:border-white/20"
+        >
+          <span
+            aria-hidden
+            className="display flex size-10 items-center justify-center rounded-full bg-ink text-base text-white [.on-dark_&]:bg-signal [.on-dark_&]:text-ink"
+          >
+            {index + 1}
           </span>
-          <h3 className="display mt-2 text-xl">{item.step}</h3>
-          <p className="mt-3 text-[0.975rem] leading-relaxed text-steel [.on-dark_&]:text-white/70">
+          <h3 className="display pt-1.5 text-xl leading-snug">{item.step}</h3>
+          <p className="col-start-2 max-w-[60ch] leading-relaxed text-steel sm:col-start-3 sm:pt-1.5 [.on-dark_&]:text-white/75">
             {item.description}
           </p>
         </li>

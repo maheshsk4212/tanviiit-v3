@@ -55,11 +55,17 @@ export default async function SolutionAreaPage({ params }: Props) {
           {area.services.map((service) => (
             <li key={service} className="flex items-start gap-4 bg-white p-7">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-mist">
-                <Check aria-hidden className="size-5 text-signal-deep" />
+                <Check aria-hidden className="size-5 text-ink" />
               </span>
               <span className="display pt-1 text-lg leading-snug">{service}</span>
             </li>
           ))}
+          {/* Blank cells complete the last row, so the grid lines never frame
+              an empty grey block: up to two at three columns, one at two. */}
+          {Array.from({ length: (3 - (area.services.length % 3)) % 3 }, (_, index) => (
+            <li key={`fill-3-${index}`} aria-hidden className="hidden bg-white lg:block" />
+          ))}
+          {area.services.length % 2 ? <li aria-hidden className="hidden bg-white sm:block lg:hidden" /> : null}
         </ul>
       </Section>
 

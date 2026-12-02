@@ -417,7 +417,7 @@ export function Contact() {
     <section id="contact" className="on-dark bg-ink py-24 text-white lg:py-32">
       <div className="wrap">
         <div className="grid gap-x-16 gap-y-8 lg:grid-cols-12">
-          <h2 className="display text-[clamp(2.5rem,1.4rem+4.4vw,5rem)] lg:col-span-7">
+          <h2 className="h-section lg:col-span-7">
             {about.closing.headline}
           </h2>
           <p className="lead text-white/75 lg:col-span-5 lg:pt-4">{about.closing.body}</p>
