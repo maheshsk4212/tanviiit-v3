@@ -2,7 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Pause, Play } from "lucide-react";
+import { EyeOff, Images, Pause, Play } from "lucide-react";
 
 import earthNight from "@/assets/photos/earth.jpg";
 import capitol from "@/assets/photos/hero/capitol.jpg";
@@ -278,19 +278,58 @@ export function HeroVideoControl() {
 /** REVIEW ONLY. Remove once a hero is chosen. */
 export function HeroPicker() {
   const choice = useHeroChoice();
+  const [hidden, setHidden] = useState(false);
+  // Keep keyboard focus on the button that replaces the one just pressed.
+  const toggle = (next: boolean) => {
+    setHidden(next);
+    requestAnimationFrame(() =>
+      document.querySelector<HTMLButtonElement>(next ? "[data-hero-options-show]" : "[data-hero-options-hide]")?.focus(),
+    );
+  };
   const groups = [
     { label: "Photos", options: heroOptions.filter((option) => !option.video) },
     { label: "Videos", options: heroOptions.filter((option) => option.video) },
   ];
 
+  if (hidden) {
+    return (
+      <button
+        type="button"
+        onClick={() => toggle(false)}
+        data-hero-options-show
+        aria-expanded={false}
+        aria-controls="hero-options"
+        className="fixed bottom-3 right-3 z-40 flex min-h-11 items-center gap-2 rounded-full border border-line bg-white py-2 pl-3 pr-4 text-sm font-semibold text-ink shadow-[0_18px_40px_-12px_rgb(10_22_36/0.55)] transition hover:-translate-y-0.5 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:hover:-translate-y-[calc(50%+2px)]"
+      >
+        <Images aria-hidden className="size-4 text-federal" />
+        Hero options
+      </button>
+    );
+  }
+
   return (
     <aside
+      id="hero-options"
       aria-label="Hero image options (review only)"
       className="fixed inset-x-3 bottom-3 z-40 mx-auto w-fit max-w-[calc(100vw-1.5rem)] rounded-lg border border-line bg-white p-2 text-ink shadow-[0_18px_40px_-12px_rgb(10_22_36/0.55)] lg:inset-x-auto lg:bottom-auto lg:right-3 lg:top-[calc(50%+2rem)] lg:max-h-[calc(100vh-7rem)] lg:w-[5.5rem] lg:-translate-y-1/2 lg:overflow-y-auto"
     >
-      <p className="px-1 pb-1.5 text-xs font-semibold leading-tight text-steel">
-        Hero, for review: <span className="text-ink">{choice.name}</span>
-      </p>
+      <div className="flex items-start justify-between gap-1 pb-1.5 pl-1">
+        <p className="text-xs font-semibold leading-tight text-steel">
+          Hero, for review: <span className="text-ink">{choice.name}</span>
+        </p>
+        <button
+          type="button"
+          onClick={() => toggle(true)}
+          data-hero-options-hide
+          aria-expanded={true}
+          aria-controls="hero-options"
+          aria-label="Hide hero options"
+          title="Hide"
+          className="-mr-0.5 -mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md text-steel transition hover:bg-mist hover:text-ink"
+        >
+          <EyeOff aria-hidden className="size-4" />
+        </button>
+      </div>
       <div className="flex gap-3 overflow-x-auto lg:flex-col lg:gap-2 lg:overflow-visible">
         {groups.map((group) => (
           <div key={group.label} className="flex shrink-0 items-center gap-1.5 lg:block">
