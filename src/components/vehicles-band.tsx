@@ -35,7 +35,7 @@ export function VehiclesBand() {
                 </span>
                 <span className="mt-1 text-[0.95rem] text-steel">{vehicle.kind}</span>
                 <span className="mt-4 text-[0.95rem]">
-                  <span className="text-steel">Contract </span>
+                  <span className="text-steel">Contract No. </span>
                   <span className="font-semibold tabular-nums">{contractNumber(vehicle)}</span>
                 </span>
               </Link>

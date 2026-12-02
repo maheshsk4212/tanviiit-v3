@@ -292,7 +292,7 @@ export function Credentials() {
                         <span className="mt-1 block text-[0.95rem] text-steel">{vehicle.kind}</span>
                         <span className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[0.95rem]">
                           <span>
-                            <span className="text-steel">Contract </span>
+                            <span className="text-steel">Contract No. </span>
                             <span className="font-semibold tabular-nums">{contractNumber(vehicle)}</span>
                           </span>
                           {naics ? (

@@ -30,7 +30,7 @@ export const v2Site = {
 };
 
 export const homeHero = {
-  headline: "Mission-focused technology. Built for what's next.",
+  headline: "Mission-Focused Technology. Built for What's Next.",
   supporting:
     "Secure, scalable IT solutions for Federal Government and commercial mission requirements.",
   statement:
@@ -730,7 +730,7 @@ export const sectorTabs = [
     eyebrow: "Federal, state & local",
     title: "Modernizing the systems citizens rely on",
     lead:
-      "Agencies at every level are replacing systems older than the people who maintain them. We work inside that constraint — migrating what can move, keeping what must stay, and leaving an agency able to run the result itself.",
+      "Government agencies at every level are modernizing legacy systems while maintaining essential operations. We work within these operational constraints, modernizing systems where feasible while maintaining essential legacy capabilities and supporting agency ownership.",
     image: v2Images.capitol,
     industrySlugs: ["federal-government", "state-government", "local-government"],
   },
@@ -750,7 +750,7 @@ export const sectorTabs = [
     eyebrow: "Health & public benefit",
     title: "Secure, interoperable systems behind better care",
     lead:
-      "Health programs live or die on whether their data moves safely between the systems that need it. We build the integrations, protections and interfaces that let a record follow a patient instead of stopping at a department line.",
+      "Healthcare programs depend on secure and reliable information exchange across systems. We build the integrations, protections and interfaces that enable secure, interoperable information exchange across departments and healthcare providers.",
     image: v2Images.health,
     industrySlugs: ["healthcare"],
   },
@@ -760,7 +760,7 @@ export const sectorTabs = [
     eyebrow: "Industry",
     title: "Delivery practices that travel beyond government",
     lead:
-      "The same engineering discipline federal programs demand, applied to regulated commercial sectors where downtime, audit findings and a poor digital experience each carry a price.",
+      "We apply disciplined engineering practices to regulated commercial environments where reliability, audit readiness and user experience are essential.",
     image: v2Images.business,
     industrySlugs: [
       "banking-financial-services",
@@ -791,7 +791,7 @@ export const vehicleProfiles = [
   {
     id: "sewp-vi",
     name: "NASA SEWP VI",
-    kind: "Government-wide acquisition contract",
+    kind: "Government-Wide Acquisition Contract (GWAC)",
     summary:
       "A multi-award GWAC for IT, communications and audio-visual solutions and services, open to every federal agency and their approved contractors. Tanvi IT holds Category C — IT mission-based services.",
     href: "/contract-vehicles/sewp-vi",

@@ -149,7 +149,7 @@ function Field({
     <div>
       <label htmlFor={name} className="font-semibold">
         {label}
-        {optional ? <span className="ml-2 text-sm font-normal text-steel">Optional</span> : null}
+        {optional ? <span className="ml-1 text-sm font-normal text-steel">(Optional)</span> : null}
       </label>
       <input
         id={name}

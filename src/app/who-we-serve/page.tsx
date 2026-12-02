@@ -24,7 +24,7 @@ export default function WhoWeServePage() {
       <PageHero
         kicker="Who we serve"
         title="Delivering solutions for government agencies and enterprises"
-        lead="Four sectors with one thing in common: the systems cannot stop while they are being improved."
+        lead="Four sectors united by a common priority: maintaining mission continuity while modernizing critical systems."
         image={columns}
         crumbs={[{ label: "Who we serve" }]}
       >

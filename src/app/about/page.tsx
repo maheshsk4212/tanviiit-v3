@@ -154,7 +154,7 @@ export default function AboutPage() {
       </Section>
 
       <Section id="leadership">
-        <SectionHeading kicker="Leadership" title="The people who run the company" lead={leadershipIntro} />
+        <SectionHeading kicker="Leadership" title="The Leadership Team" lead={leadershipIntro} />
         <ul className="mt-14 grid gap-6 lg:grid-cols-2">
           {leadership.map((person) => {
             const contact = leadershipContacts[person.name];

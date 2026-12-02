@@ -81,7 +81,7 @@ const groups: NavGroup[] = [
         links: vehicleProfiles.map((vehicle) => ({
           label: vehicle.name,
           href: "href" in vehicle && vehicle.href ? vehicle.href : `/contract-vehicles#${vehicle.id}`,
-          note: `${vehicle.kind}. Contract ${contractNumber(vehicle)}`,
+          note: `${vehicle.kind}. Contract No. ${contractNumber(vehicle)}`,
         })),
       },
     ],
@@ -97,7 +97,7 @@ const groups: NavGroup[] = [
         heading: "About Tanvi IT",
         links: [
           { label: "Our story", href: "/about", note: "Who we are and how we work" },
-          { label: "Leadership", href: "/about#leadership", note: "The people who run the company" },
+          { label: "Leadership", href: "/about#leadership", note: "The Leadership Team" },
           {
             label: "Certifications",
             href: "/about#certifications",
