@@ -43,7 +43,8 @@ type HeroOption = {
   video?: string;
 };
 
-export const DEFAULT_HERO = "liftoff";
+// Option 8, the Data Flow video, chosen on 2 Dec 2026. The other options stay as backups.
+export const DEFAULT_HERO = "video-data-flow";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
