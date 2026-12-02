@@ -16,7 +16,7 @@ type Customer = { name: string; detail: string };
  * moves on its own for more than five seconds needs one (WCAG 2.2.2). For
  * visitors who ask for reduced motion it is a plain, static list.
  */
-export function CustomerMarquee({ label, customers }: { label: string; customers: Customer[] }) {
+export function CustomerMarquee({ label, customers }: { label?: string; customers: Customer[] }) {
   const [paused, setPaused] = useState(false);
 
   const copy = (hidden: boolean) => (
@@ -34,8 +34,8 @@ export function CustomerMarquee({ label, customers }: { label: string; customers
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-4">
-        <p className="text-sm font-semibold text-steel">{label}</p>
+      <div className={cn("flex items-center gap-4", label ? "justify-between" : "justify-end")}>
+        {label ? <p className="text-sm font-semibold text-steel">{label}</p> : null}
         <button
           type="button"
           onClick={() => setPaused((value) => !value)}

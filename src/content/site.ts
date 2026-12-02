@@ -739,8 +739,10 @@ export const sectorTabs = [
     tab: "Defense & Intelligence",
     eyebrow: "National security",
     title: "Mission-critical delivery under real constraints",
+    // NEEDS-CONFIRMATION: rewritten on 2 Dec 2026 in the plain style of the
+    // client's other sector corrections; the client has not reviewed it yet.
     lead:
-      "Classified environments, accreditation boundaries and uptime that is measured against an operation rather than a quarter. Our defense work is built to clear review before it is built to impress.",
+      "Defense and intelligence programs operate under strict security, accreditation and availability requirements. We deliver technology solutions designed to meet those requirements and support mission readiness.",
     image: v2Images.security,
     industrySlugs: ["defense-intelligence"],
   },

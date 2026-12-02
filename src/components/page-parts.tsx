@@ -202,7 +202,7 @@ export function Steps({
 
 export function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="link-draw text-federal [.on-dark_&]:text-signal">
+    <Link href={href} className="link-draw min-h-11 text-federal [.on-dark_&]:text-signal">
       {children}
       <ArrowRight aria-hidden className="size-4" />
     </Link>
