@@ -29,6 +29,7 @@ import {
 import earth from "@/assets/photos/earth.jpg";
 import team from "@/assets/photos/team.jpg";
 import { CopyValue } from "@/components/copy-value";
+import { CustomerMarquee } from "@/components/customer-marquee";
 import {
   about,
   capabilities,
@@ -71,21 +72,8 @@ export function Approach() {
           </div>
         </div>
 
-        <div className="mt-20 border-t border-line pt-8">
-          <p className="text-sm font-semibold text-steel">
-            Organizations our teams have delivered for
-          </p>
-          <ul className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
-            {customers.map((customer) => (
-              <li
-                key={customer.name}
-                className="display text-xl text-ink/80 sm:text-2xl"
-                title={customer.detail || undefined}
-              >
-                {customer.name}
-              </li>
-            ))}
-          </ul>
+        <div className="mt-20 border-t border-line pt-6">
+          <CustomerMarquee label="Organizations our teams have delivered for" customers={customers} />
         </div>
       </div>
     </section>
