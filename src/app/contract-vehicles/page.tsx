@@ -14,7 +14,15 @@ export const metadata: Metadata = {
     "Tanvi IT Solutions holds two contract vehicles: NASA SEWP VI Category C (80TECH26D0642) and the GSA Multiple Award Schedule (47QTCA27D0018).",
 };
 
-const copyable = new Set(["Contract number", "UEI"]);
+/**
+ * Each fact appears once on this page. Company-wide identifiers (UEI,
+ * business status, appraisals, certifications) sit in the strip at the foot
+ * of the header; everything that belongs to one vehicle (contract number,
+ * NAICS, category) sits on that vehicle's card.
+ */
+const companyFacts = buyerSnapshot.filter((item) => !["NAICS", "Contract vehicles"].includes(item.term));
+const cardFact = (term: string) => !["UEI", "Contract vehicle"].includes(term);
+const naicsTitle = (code: string) => naicsCodes.find((naics) => naics.code === code)?.title;
 
 export default function ContractVehiclesPage() {
   return (
@@ -25,92 +33,94 @@ export default function ContractVehiclesPage() {
         lead={vehiclesHeading.lead}
         image={columns}
         crumbs={[{ label: "Contract vehicles" }]}
+        footer={
+          <div>
+            <h2 className="sr-only">Company identifiers</h2>
+            <dl className="grid border-t border-white/20 sm:grid-cols-2 lg:grid-cols-4">
+              {companyFacts.map((item) => (
+                <div
+                  key={item.term}
+                  className="border-white/20 py-4 pr-4 max-sm:border-b max-sm:last:border-b-0 sm:py-5 sm:max-lg:[&:nth-child(-n+2)]:border-b sm:max-lg:[&:nth-child(even)]:pl-5 sm:max-lg:[&:nth-child(odd)]:border-r lg:border-r lg:pl-6 lg:first:pl-0 lg:last:border-r-0"
+                >
+                  <dt className="text-sm text-white/65">{item.term}</dt>
+                  <dd className="mt-1 font-semibold">
+                    {item.term === "UEI" ? (
+                      <CopyValue value={item.detail} label="UEI" />
+                    ) : (
+                      item.detail.split(" · ").map((part) => (
+                        <span key={part} className="block">
+                          {part}
+                        </span>
+                      ))
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        }
       >
         <div className="flex flex-wrap gap-3">
-          {vehicleProfiles.map((vehicle, index) => (
-            <Link
-              key={vehicle.id}
-              href={`#${vehicle.id}`}
-              className={`btn max-sm:w-full ${index === 0 ? "btn-signal" : "btn-ghost-light"}`}
-            >
-              {vehicle.name}
-              {index === 0 ? <ArrowRight aria-hidden className="size-4" /> : null}
-            </Link>
-          ))}
+          <Link href="/contact#government" className="btn btn-signal max-sm:w-full">
+            Request a quote
+            <ArrowRight aria-hidden className="size-4" />
+          </Link>
+          <Link href="#vehicles" className="btn btn-ghost-light max-sm:w-full">
+            Compare both vehicles
+          </Link>
         </div>
       </PageHero>
 
-      <Section tone="mist" className="py-14 lg:py-16">
-        <h2 className="display text-2xl">What a contracting officer asks for first</h2>
-        <dl className="mt-8 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {buyerSnapshot.map((item) => (
-            <div key={item.term} className="bg-white p-6">
-              <dt className="text-sm text-steel">{item.term}</dt>
-              <dd className="mt-1 text-[1.0625rem] font-semibold">
-                {item.term === "UEI" ? (
-                  <CopyValue value={item.detail} label="UEI" className="[&_button:hover]:bg-mist" />
-                ) : (
-                  item.detail
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </Section>
-
-      <Section>
+      <Section id="vehicles" className="scroll-mt-24">
         <SectionHeading kicker="Our vehicles" title="Two contract vehicles, both open to federal agencies" />
-        <ul className="mt-14 space-y-6">
-          {vehicleProfiles.map((vehicle, index) => {
-            const dark = index === 0;
+        {/* Equal cards, side by side: neither vehicle is presented as the lesser. */}
+        <ul className="mt-14 grid gap-6 lg:grid-cols-2">
+          {vehicleProfiles.map((vehicle) => {
+            const hasPage = "href" in vehicle && vehicle.href;
             return (
-              <li key={vehicle.id} id={vehicle.id} className="scroll-mt-28">
-                <article
-                  className={`grid gap-x-14 gap-y-8 rounded-lg border p-7 lg:grid-cols-2 lg:p-10 ${
-                    dark ? "on-dark border-ink bg-ink text-white" : "border-line bg-white"
-                  }`}
-                >
-                  <div>
-                    <p className={`text-sm font-semibold ${dark ? "text-signal" : "text-federal"}`}>
-                      {vehicle.kind}
-                    </p>
-                    <h3 className="display mt-2 text-[clamp(1.75rem,1.4rem+1.3vw,2.5rem)]">{vehicle.name}</h3>
-                    <p className={`mt-4 leading-relaxed ${dark ? "text-white/80" : "text-steel"}`}>
-                      {vehicle.summary}
-                    </p>
-                    {"href" in vehicle && vehicle.href ? (
-                      <Link href={vehicle.href} className="btn btn-signal mt-8 max-sm:w-full">
-                        Open the ordering page
-                        <ArrowRight aria-hidden className="size-4" />
-                      </Link>
-                    ) : (
-                      <Link href="/contact#government" className="btn btn-ink mt-8 max-sm:w-full">
-                        Request a {vehicle.name} quote
-                        <ArrowRight aria-hidden className="size-4" />
-                      </Link>
-                    )}
-                  </div>
-                  <dl className={`grid content-start border-t sm:grid-cols-2 ${dark ? "border-white/20" : "border-line"}`}>
-                    {vehicle.facts.map((fact) => (
-                      <div
-                        key={fact.term}
-                        className={`border-b py-4 sm:odd:pr-6 sm:even:pl-6 ${dark ? "border-white/20" : "border-line"}`}
-                      >
-                        <dt className={`text-sm ${dark ? "text-white/65" : "text-steel"}`}>{fact.term}</dt>
-                        <dd className="mt-1 font-semibold">
-                          {copyable.has(fact.term) ? (
-                            <CopyValue
-                              value={fact.detail}
-                              label={`${vehicle.name} ${fact.term.toLowerCase()}`}
-                              className={dark ? undefined : "[&_button:hover]:bg-mist"}
-                            />
-                          ) : (
-                            fact.detail
-                          )}
-                        </dd>
-                      </div>
-                    ))}
+              <li key={vehicle.id} id={vehicle.id} className="min-w-0 scroll-mt-28">
+                <article className="flex h-full flex-col rounded-lg border border-line bg-white p-7 lg:p-9">
+                  <p className="text-sm font-semibold text-federal">{vehicle.kind}</p>
+                  <h3 className="display mt-2 text-[clamp(1.75rem,1.4rem+1.3vw,2.5rem)]">{vehicle.name}</h3>
+                  <p className="mt-4 leading-relaxed text-steel">{vehicle.summary}</p>
+
+                  <dl className="mt-8 grid border-t border-line sm:grid-cols-2">
+                    {vehicle.facts
+                      .filter((fact) => cardFact(fact.term))
+                      .map((fact) => (
+                        <div key={fact.term} className="border-b border-line py-4 pr-4 sm:odd:border-r sm:even:pl-5 sm:last:odd:col-span-2 sm:last:odd:border-r-0">
+                          <dt className="text-sm text-steel">{fact.term}</dt>
+                          <dd className="mt-1 font-semibold">
+                            {fact.term === "Contract number" ? (
+                              <CopyValue
+                                value={fact.detail}
+                                label={`${vehicle.name} contract number`}
+                                className="[&_button:hover]:bg-mist"
+                              />
+                            ) : fact.term === "NAICS" ? (
+                              <>
+                                {fact.detail}
+                                <span className="mt-0.5 block text-sm font-normal text-steel">
+                                  {naicsTitle(fact.detail)}
+                                </span>
+                              </>
+                            ) : (
+                              fact.detail
+                            )}
+                          </dd>
+                        </div>
+                      ))}
                   </dl>
+
+                  <div className="mt-auto pt-8">
+                    <Link
+                      href={hasPage ? vehicle.href! : "/contact#government"}
+                      className="btn btn-ink max-sm:w-full max-sm:whitespace-normal max-sm:text-center"
+                    >
+                      {hasPage ? `How to order on ${vehicle.name}` : `Request a ${vehicle.name} quote`}
+                      <ArrowRight aria-hidden className="size-4" />
+                    </Link>
+                  </div>
                 </article>
               </li>
             );
@@ -118,25 +128,21 @@ export default function ContractVehiclesPage() {
         </ul>
       </Section>
 
-      <Section id="naics" tone="mist" className="py-14 lg:py-16">
-        <h2 className="display text-2xl">NAICS codes</h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-          {naicsCodes.map((code) => (
-            <li key={code.code} className="rounded-lg border border-line bg-white p-6">
-              <p className="display text-2xl tabular-nums">{code.code}</p>
-              <p className="mt-1 font-semibold">{code.title}</p>
-              <p className="mt-2 text-sm text-steel">{code.vehicle}</p>
-            </li>
-          ))}
-        </ul>
+      <Section id="how-to-buy" tone="mist">
+        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12">
+          <SectionHeading
+            kicker="How to buy"
+            title="From requirement to award, on either vehicle"
+            className="lg:col-span-5"
+          />
+          <Steps steps={howToBuy} className="lg:col-span-7" />
+        </div>
       </Section>
 
-      <Section id="how-to-buy">
-        <SectionHeading kicker="How to buy" title="From requirement to award, on either vehicle" />
-        <Steps steps={howToBuy} className="mt-14" />
-      </Section>
-
-      <Contact />
+      <Contact
+        title="Request a quote on either vehicle"
+        lead="Tell us about your requirement and which vehicle your office uses, and we will respond with next steps."
+      />
     </>
   );
 }

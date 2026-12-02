@@ -38,7 +38,7 @@ export function CopyValue({
         type="button"
         onClick={copy}
         aria-label={`Copy ${label}`}
-        className="relative -my-2 flex size-9 items-center justify-center rounded-md text-current opacity-60 transition hover:bg-white/10 hover:opacity-100 active:scale-90"
+        className="relative -my-2 flex size-9 items-center pointer-coarse:-my-3 pointer-coarse:size-11 justify-center rounded-md text-current opacity-60 transition hover:bg-white/10 hover:opacity-100 active:scale-90"
       >
         {copied ? <Check aria-hidden className="size-4 text-signal" /> : <Copy aria-hidden className="size-4" />}
       </button>

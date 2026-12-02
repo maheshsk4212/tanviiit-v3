@@ -412,15 +412,16 @@ const pathIcons: Record<string, LucideIcon> = {
   Commercial: Building2,
 };
 
-export function Contact() {
+export function Contact({
+  title = about.closing.headline,
+  lead = about.closing.body,
+}: { title?: string; lead?: string } = {}) {
   return (
     <section id="contact" className="on-dark bg-ink py-24 text-white lg:py-32">
       <div className="wrap">
         <div className="grid gap-x-16 gap-y-8 lg:grid-cols-12">
-          <h2 className="h-section lg:col-span-7">
-            {about.closing.headline}
-          </h2>
-          <p className="lead text-white/75 lg:col-span-5 lg:pt-4">{about.closing.body}</p>
+          <h2 className="h-section lg:col-span-7">{title}</h2>
+          <p className="lead text-white/75 lg:col-span-5 lg:pt-4">{lead}</p>
         </div>
 
         <ul className="mt-16 grid gap-4 lg:grid-cols-3">

@@ -20,6 +20,7 @@ export function PageHero({
   imageAlt = "",
   crumbs,
   children,
+  footer,
 }: {
   kicker?: string;
   title: string;
@@ -28,6 +29,8 @@ export function PageHero({
   imageAlt?: string;
   crumbs?: Crumb[];
   children?: React.ReactNode;
+  /** Full-width content at the foot of the header, such as a fact strip. */
+  footer?: React.ReactNode;
 }) {
   return (
     <section className="on-dark relative isolate overflow-hidden bg-ink pb-16 pt-32 text-white lg:pb-24 lg:pt-40">
@@ -104,6 +107,11 @@ export function PageHero({
             </div>
           ) : null}
         </div>
+        {footer ? (
+          <div className="mt-14 animate-rise lg:mt-20" style={{ animationDelay: "480ms" }}>
+            {footer}
+          </div>
+        ) : null}
       </div>
     </section>
   );
