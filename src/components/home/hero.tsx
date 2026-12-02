@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { CountUp } from "@/components/count-up";
-import { HeroBackdrop, HeroPicker } from "@/components/home/hero-backdrop";
+import { HeroBackdrop, HeroPicker, HeroVideoControl } from "@/components/home/hero-backdrop";
 import { heroAward, heroFacts, homeHero } from "@/content/site";
 
 /**
@@ -71,7 +71,11 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="wrap animate-rise pb-8 lg:pb-10" style={{ animationDelay: "820ms" }}>
+      <div className="wrap relative animate-rise pb-20 lg:pb-10" style={{ animationDelay: "820ms" }}>
+        {/* Pause and play, shown only when the hero is a video. */}
+        <div className="absolute bottom-4 right-[var(--gutter)] lg:bottom-auto lg:-top-14">
+          <HeroVideoControl />
+        </div>
         <dl className="grid grid-cols-2 border-t border-white/20 lg:grid-cols-4">
           {heroFacts.map((fact, index) => (
             <div
