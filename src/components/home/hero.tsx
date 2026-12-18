@@ -39,13 +39,13 @@ export function Hero() {
           </span>
         </Link>
 
-        <h1 className="display max-w-[14ch] text-[clamp(2.6rem,min(1rem+4.7vw,10.8vh),5.5rem)]">
+        <h1 className="display max-w-[21ch] text-[clamp(2.4rem,min(1rem+3.5vw,8.6vh),4.6rem)]">
           <span className="block animate-rise" style={{ animationDelay: "220ms" }}>
-            {first}
+            {keepHyphenatedWords(first)}
           </span>
           {second ? (
             <span className="block animate-rise" style={{ animationDelay: "360ms" }}>
-              {second}
+              {keepHyphenatedWords(second)}
             </span>
           ) : null}
         </h1>
@@ -99,6 +99,19 @@ export function Hero() {
 }
 
 /** "A. B." becomes two lines, one sentence each. */
+/** Keeps a hyphenated word such as "Mission-Critical" on one line. */
+function keepHyphenatedWords(text: string) {
+  return text.split(/(\S+-\S+)/).map((part, index) =>
+    index % 2 ? (
+      <span key={index} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
 function splitHeadline(headline: string): [string, string | undefined] {
   const match = headline.match(/^(.+?[.!?])\s+(.+)$/);
   return match ? [match[1], match[2]] : [headline, undefined];

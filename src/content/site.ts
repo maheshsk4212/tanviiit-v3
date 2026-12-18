@@ -30,9 +30,9 @@ export const v2Site = {
 };
 
 export const homeHero = {
-  headline: "Mission-Focused Technology. Built for What's Next.",
+  headline: "Delivering Mission-Critical IT Solutions for Government and Enterprise",
   supporting:
-    "Secure, scalable IT solutions for Federal Government and commercial mission requirements.",
+    "Application modernization, data analytics, cloud engineering, cybersecurity, and digital transformation backed by experienced technology professionals and federal contracting vehicles.",
   statement:
     "Tanvi IT Solutions Inc. delivers secure, scalable technology and consulting solutions that help government and commercial organizations modernize mission-critical systems, transform data, strengthen technology operations, and accelerate digital outcomes.",
 };
