@@ -412,7 +412,15 @@ export const v2Certifications = [
 export const certificationsIntro =
   "Tanvi IT maintains a commitment to disciplined processes, quality delivery, information security, and continuous improvement. Our certifications, appraisals, and socioeconomic credentials demonstrate our commitment to strong organizational and delivery practices.";
 
+/** The About page's Joint Ventures section; each venture is a sub-section. */
+export const jointVentures = {
+  title: "Joint Ventures",
+};
+
 export const jointVenture = {
+  id: "ta-federal",
+  /** The client's wording for the sub-section and its menu link. */
+  title: "TA Federal LLC and TA Federal 2 LLC SBA 8(a) Mentor-Protégé JV with AAC LLC",
   name: "TA Federal LLC and TA Federal 2 LLC",
   partners: "Tanvi IT Solutions Inc. + AAC Inc.",
   url: "https://www.tafederal.com",

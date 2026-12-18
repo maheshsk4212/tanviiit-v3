@@ -23,6 +23,7 @@ import {
   about,
   certificationsIntro,
   jointVenture,
+  jointVentures,
   leadership,
   leadershipContacts,
   leadershipIntro,
@@ -228,11 +229,21 @@ export default function AboutPage() {
         ))}
       </Section>
 
-      <Section id="joint-venture">
-        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12">
+      <Section id="joint-ventures">
+        {/* The old address of this section, kept so existing links still land here. */}
+        <span id="joint-venture" aria-hidden className="block" />
+        <SectionHeading kicker="Partnerships" title={jointVentures.title} />
+
+        <div id={jointVenture.id} className="mt-12 scroll-mt-28 border-t-[3px] border-signal pt-8">
+          <h3 className="display max-w-4xl text-[clamp(1.4rem,1.1rem+1vw,1.9rem)] leading-tight">
+            {jointVenture.title}
+          </h3>
+        </div>
+
+        <div className="mt-10 grid gap-x-16 gap-y-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionHeading kicker="Joint venture" title={jointVenture.name} />
-            <p className="mt-6 font-semibold">{jointVenture.partners}</p>
+            <p className="display text-xl">{jointVenture.name}</p>
+            <p className="mt-3 font-semibold">{jointVenture.partners}</p>
             <a
               href={jointVenture.url}
               target="_blank"

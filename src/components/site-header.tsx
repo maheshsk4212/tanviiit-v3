@@ -268,6 +268,21 @@ function MegaPanel({ group, onNavigate }: { group: NavGroup; onNavigate: () => v
                             className="mt-1 size-4 shrink-0 -translate-x-1 text-federal opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100"
                           />
                         </Link>
+                        {link.sublinks ? (
+                          <ul className="mb-1 ml-1 border-l-2 border-line pl-3">
+                            {link.sublinks.map((sub) => (
+                              <li key={sub.label}>
+                                <Link
+                                  href={sub.href}
+                                  onClick={onNavigate}
+                                  className="block rounded-md px-3 py-2 text-sm leading-snug text-steel transition-colors hover:bg-mist hover:text-ink"
+                                >
+                                  {sub.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
                       </li>
                     ))}
                   </ul>
@@ -342,6 +357,21 @@ function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
                             ) : null}
                             {link.label}
                           </Link>
+                          {link.sublinks ? (
+                            <ul className="mb-2 border-l-2 border-line pl-4">
+                              {link.sublinks.map((sub) => (
+                                <li key={sub.label}>
+                                  <Link
+                                    href={sub.href}
+                                    onClick={onNavigate}
+                                    className="flex min-h-11 items-center py-1 text-[0.95rem] leading-snug text-steel"
+                                  >
+                                    {sub.label}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : null}
                         </li>
                       ))}
                     </ul>

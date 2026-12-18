@@ -3,7 +3,15 @@ import type { StaticImageData } from "next/image";
 import gsaLogo from "@/assets/agencies/gsa.svg";
 import nasaLogo from "@/assets/agencies/nasa.svg";
 
-import { contactPaths, contractNumber, sectorTabs, solutionAreas, vehicleProfiles } from "./site";
+import {
+  contactPaths,
+  contractNumber,
+  jointVenture,
+  jointVentures,
+  sectorTabs,
+  solutionAreas,
+  vehicleProfiles,
+} from "./site";
 
 /**
  * The site's menus, used by the desktop mega menu, the mobile menu and the
@@ -13,7 +21,14 @@ import { contactPaths, contractNumber, sectorTabs, solutionAreas, vehicleProfile
  * than typed again here.
  */
 
-export type NavLink = { label: string; href: string; note?: string; icon?: StaticImageData };
+export type NavLink = {
+  label: string;
+  href: string;
+  note?: string;
+  icon?: StaticImageData;
+  /** Links shown indented under this one, such as each joint venture. */
+  sublinks?: NavLink[];
+};
 
 /** The agency logo shown beside each contract vehicle in the menus. */
 const vehicleLogos: Record<string, StaticImageData> = {
@@ -116,9 +131,9 @@ const groups: NavGroup[] = [
             note: "ISO, CMMI and SBA credentials",
           },
           {
-            label: "TA Federal joint venture",
-            href: "/about#joint-venture",
-            note: "SBA 8(a) mentor-protégé JV with AAC Inc.",
+            label: jointVentures.title,
+            href: "/about#joint-ventures",
+            sublinks: [{ label: jointVenture.title, href: `/about#${jointVenture.id}` }],
           },
           { label: "News", href: "/news", note: "Awards and announcements" },
         ],
