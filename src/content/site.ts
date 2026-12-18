@@ -829,7 +829,7 @@ export const vehicleProfiles = [
     facts: [
       { term: "Contract number", detail: "47QTCA27D0018" },
       { term: "Contract vehicle", detail: "GSA Multiple Award Schedule (MAS)" },
-      { term: "Awarded SINs", detail: "54151S and 541611" },
+      { term: "Awarded SINs", detail: "541512 and 541611" },
       { term: "Pool", detail: "Small Business – MAS 8(a) Pool – Competitive" },
       { term: "NAICS", detail: "541519" },
       { term: "Current option period ends", detail: "October 28, 2031" },
@@ -843,15 +843,14 @@ export const vehicleProfiles = [
 /**
  * The GSA MAS page, from the client's request of Dec 2026.
  *
- * SINs: the client listed the IT SIN both as 541512 and as 54151S. 54151S is
- * the GSA SIN (Information Technology Professional Services); 541512 is the
- * NAICS code it maps to. The page shows the SIN, with its NAICS beside it.
+ * SINs: the client asked (Dec 2026) for the IT SIN to read 541512, not
+ * 54151S.
  */
 export const gsaMas = {
   contract: [
     { term: "Contract number", detail: "47QTCA27D0018" },
     { term: "Contract vehicle", detail: "GSA Multiple Award Schedule (MAS)" },
-    { term: "Awarded SINs", detail: "54151S and 541611" },
+    { term: "Awarded SINs", detail: "541512 and 541611" },
     { term: "Small business pool", detail: "Small Business – MAS 8(a) Pool – Competitive" },
     { term: "NAICS", detail: "541519 — Other Computer Related Services" },
     { term: "Current option period ends", detail: "October 28, 2031" },
@@ -860,8 +859,7 @@ export const gsaMas = {
   ],
   sins: [
     {
-      code: "54151S",
-      naics: "541512",
+      code: "541512",
       title: "Information Technology Professional Services",
       offerings: [
         "Application development and modernization",

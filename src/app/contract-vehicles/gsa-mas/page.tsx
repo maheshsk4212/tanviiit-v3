@@ -11,7 +11,7 @@ import { gsaMas, vehicleProfiles } from "@/content/site";
 export const metadata: Metadata = {
   title: "GSA MAS",
   description:
-    "Tanvi IT Solutions holds GSA Multiple Award Schedule contract 47QTCA27D0018, with SINs 54151S and 541611 in the Small Business MAS 8(a) Pool. Contract details, service offerings and how to request a quote.",
+    "Tanvi IT Solutions holds GSA Multiple Award Schedule contract 47QTCA27D0018, with SINs 541512 and 541611 in the Small Business MAS 8(a) Pool. Contract details, service offerings and how to request a quote.",
 };
 
 const copyable = new Set(["Contract number", "UEI"]);
@@ -87,7 +87,6 @@ export default function GsaMasPage() {
             <li key={sin.code} className="flex flex-col rounded-lg border border-line bg-white p-7 lg:p-9">
               <p className="text-sm font-semibold text-federal">
                 SIN {sin.code}
-                {sin.naics ? <span className="font-normal text-steel"> · NAICS {sin.naics}</span> : null}
               </p>
               <h3 className="display mt-2 text-[clamp(1.3rem,1.1rem+0.7vw,1.65rem)] leading-tight">
                 {sin.title}
