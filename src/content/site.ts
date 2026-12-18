@@ -265,9 +265,9 @@ export const howWeDeliver = [
 export const about = {
   hero: {
     eyebrow: "About Tanvi IT",
-    headline: "Technology. Talent. Trust.",
+    headline: "Mission-Focused. Technology-Driven. Results-Oriented.",
     supporting:
-      "Building technology solutions that create measurable value and advance the missions of our clients.",
+      "Tanvi IT Solutions delivers mission-focused technology services that help government agencies and commercial enterprises modernize applications, strengthen digital infrastructure, harness data, and achieve measurable business and mission outcomes.",
     statement:
       "Tanvi IT Solutions Inc. is a technology and consulting company delivering innovative, scalable, and mission-focused IT solutions to government and commercial organizations. Since 2008, we have combined experienced professionals, technology expertise, and a commitment to trusted partnerships to help clients solve complex challenges and achieve meaningful outcomes.",
   },
