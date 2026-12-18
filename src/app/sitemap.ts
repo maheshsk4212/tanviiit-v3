@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/who-we-serve",
     "/contract-vehicles",
     "/contract-vehicles/sewp-vi",
+    "/contract-vehicles/gsa-mas",
     "/about",
     "/news",
     "/careers",

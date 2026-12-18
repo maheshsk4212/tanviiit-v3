@@ -798,8 +798,8 @@ export const sectorTabs = [
  *   - 8(a) STARS III. Contract 47QTCB21D0382 belongs to TA Federal LLC, not
  *     to Tanvi IT Solutions Inc.
  *
- * `id` is the anchor on the contract vehicles page; `href` is a page of the
- * vehicle's own, which only SEWP VI has.
+ * `id` is the anchor on the contract vehicles page; `href` is the vehicle's
+ * own page.
  */
 export const vehicleProfiles = [
   {
@@ -825,15 +825,82 @@ export const vehicleProfiles = [
     // The client's own wording.
     summary:
       "Tanvi IT Solutions Inc. holds a GSA Multiple Award Schedule (MAS) contract, providing federal agencies and eligible state and local government entities with access to the company's IT services through the GSA procurement platform.",
-    // NEEDS-CONTENT: the period of performance and the MAS ordering contact.
+    href: "/contract-vehicles/gsa-mas",
     facts: [
       { term: "Contract number", detail: "47QTCA27D0018" },
       { term: "Contract vehicle", detail: "GSA Multiple Award Schedule (MAS)" },
+      { term: "Awarded SINs", detail: "54151S and 541611" },
+      { term: "Pool", detail: "Small Business – MAS 8(a) Pool – Competitive" },
       { term: "NAICS", detail: "541519" },
-      { term: "SIN", detail: "541512 and 541611" },
+      { term: "Current option period ends", detail: "October 28, 2031" },
+      { term: "Ultimate contract end date", detail: "October 28, 2046" },
     ],
   },
 ];
+
+/* ------------------------------------------------------------------ GSA MAS */
+
+/**
+ * The GSA MAS page, from the client's request of Dec 2026.
+ *
+ * SINs: the client listed the IT SIN both as 541512 and as 54151S. 54151S is
+ * the GSA SIN (Information Technology Professional Services); 541512 is the
+ * NAICS code it maps to. The page shows the SIN, with its NAICS beside it.
+ */
+export const gsaMas = {
+  contract: [
+    { term: "Contract number", detail: "47QTCA27D0018" },
+    { term: "Contract vehicle", detail: "GSA Multiple Award Schedule (MAS)" },
+    { term: "Awarded SINs", detail: "54151S and 541611" },
+    { term: "Small business pool", detail: "Small Business – MAS 8(a) Pool – Competitive" },
+    { term: "NAICS", detail: "541519 — Other Computer Related Services" },
+    { term: "Current option period ends", detail: "October 28, 2031" },
+    { term: "Ultimate contract end date", detail: "October 28, 2046" },
+    { term: "UEI", detail: "VJHWCMQ1AVF5" },
+  ],
+  sins: [
+    {
+      code: "54151S",
+      naics: "541512",
+      title: "Information Technology Professional Services",
+      offerings: [
+        "Application development and modernization",
+        "Systems integration",
+        "Database design",
+        "Network services",
+        "Data management",
+        "Software testing",
+        "Quality assurance",
+        "IT support",
+      ],
+    },
+    {
+      code: "541611",
+      title:
+        "Management and Financial Consulting, Acquisition and Grants Management Support, and Business Program and Project Management Services",
+      offerings: [
+        "Program and project management",
+        "Business process improvement",
+        "Management consulting",
+        "Acquisition and grants management support",
+        "Strategic planning",
+        "Performance reporting",
+      ],
+    },
+  ],
+  quotes:
+    "Contact Tanvi IT directly to discuss the requirements and request a quotation.",
+  contact: {
+    role: "GSA contact",
+    name: "Nagoor Inaganti",
+    phone: "(703) 260-6848",
+    email: "nagoor@tanviit.com",
+  },
+  eLibrary: {
+    label: "View Tanvi IT Solutions Inc. – GSA eLibrary Contractor Profile",
+    href: "https://gsaelibrary.gsa.gov/ElibMain/contractorInfo.do?contractNumber=47QTCA27D0018&contractorName=TANVI+IT+SOLUTIONS+INC&executeQuery=YES",
+  },
+};
 
 /** The contract number of each vehicle, for short listings. */
 export const contractNumber = (vehicle: { facts: { term: string; detail: string }[] }) =>
