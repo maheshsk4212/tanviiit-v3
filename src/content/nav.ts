@@ -1,3 +1,8 @@
+import type { StaticImageData } from "next/image";
+
+import gsaLogo from "@/assets/agencies/gsa.svg";
+import nasaLogo from "@/assets/agencies/nasa.svg";
+
 import { contactPaths, contractNumber, sectorTabs, solutionAreas, vehicleProfiles } from "./site";
 
 /**
@@ -8,7 +13,13 @@ import { contactPaths, contractNumber, sectorTabs, solutionAreas, vehicleProfile
  * than typed again here.
  */
 
-export type NavLink = { label: string; href: string; note?: string };
+export type NavLink = { label: string; href: string; note?: string; icon?: StaticImageData };
+
+/** The agency logo shown beside each contract vehicle in the menus. */
+const vehicleLogos: Record<string, StaticImageData> = {
+  "sewp-vi": nasaLogo,
+  "gsa-mas": gsaLogo,
+};
 
 export type NavGroup = {
   key: string;
@@ -82,6 +93,7 @@ const groups: NavGroup[] = [
           label: vehicle.name,
           href: "href" in vehicle && vehicle.href ? vehicle.href : `/contract-vehicles#${vehicle.id}`,
           note: `${vehicle.kind}. Contract No. ${contractNumber(vehicle)}`,
+          icon: vehicleLogos[vehicle.id],
         })),
       },
     ],

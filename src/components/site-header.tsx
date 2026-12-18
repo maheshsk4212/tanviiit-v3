@@ -246,7 +246,14 @@ function MegaPanel({ group, onNavigate }: { group: NavGroup; onNavigate: () => v
                           onClick={onNavigate}
                           className="group -mx-3 flex items-start justify-between gap-4 rounded-md px-3 py-2.5 transition-colors hover:bg-mist"
                         >
-                          <span>
+                          {link.icon ? (
+                            <Image
+                              src={link.icon}
+                              alt=""
+                              className="mt-0.5 size-10 shrink-0 object-contain"
+                            />
+                          ) : null}
+                          <span className="flex-1">
                             <span className="block font-semibold leading-snug text-ink">
                               {link.label}
                             </span>
@@ -328,8 +335,11 @@ function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
                           <Link
                             href={link.href}
                             onClick={onNavigate}
-                            className="flex min-h-11 items-center text-base font-medium text-ink"
+                            className="flex min-h-11 items-center gap-3 text-base font-medium text-ink"
                           >
+                            {link.icon ? (
+                              <Image src={link.icon} alt="" className="size-7 shrink-0 object-contain" />
+                            ) : null}
                             {link.label}
                           </Link>
                         </li>
