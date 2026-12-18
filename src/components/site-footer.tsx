@@ -100,16 +100,6 @@ export function SiteFooter() {
             &copy; {v2Site.legalName} All rights reserved.
           </p>
           <ul className="flex flex-wrap gap-x-6">
-            <li>
-              <Link href="/privacy" className="flex min-h-9 items-center hover:text-ink">
-                Privacy policy
-              </Link>
-            </li>
-            <li>
-              <Link href="/accessibility" className="flex min-h-9 items-center hover:text-ink">
-                Accessibility
-              </Link>
-            </li>
             <li className="flex min-h-9 items-center">Photographs: Unsplash</li>
           </ul>
         </div>
