@@ -30,22 +30,7 @@ import earth from "@/assets/photos/earth.jpg";
 import team from "@/assets/photos/team.jpg";
 import { CopyValue } from "@/components/copy-value";
 import { CustomerMarquee } from "@/components/customer-marquee";
-import {
-  about,
-  capabilities,
-  careers,
-  contactPaths,
-  customerGroups,
-  featuredNews,
-  homeHero,
-  sewpVi,
-  v2Certifications,
-  v2Site,
-  valueProposition,
-  vehicleProfiles,
-  vehiclesHeading,
-  contractNumber,
-} from "@/content/site";
+import { about, capabilities, careers, contactPaths, contractNumber, customerGroups, featuredNews, homeHero, sewpVi, telHref, v2Certifications, v2Site, valueProposition, vehicleProfiles, vehiclesHeading } from "@/content/site";
 
 /* ------------------------------------------------------------------ Approach */
 
@@ -218,7 +203,7 @@ export function SewpSpotlight() {
               <p className="text-sm text-white/65">{manager.role}</p>
               <p className="mt-1 text-lg font-semibold">{manager.name}</p>
               <p className="mt-3 flex flex-col gap-1 text-[0.975rem]">
-                <a href={`tel:+1${manager.phone.replace(/\D/g, "")}`} className="flex min-h-11 items-center gap-3 hover:text-signal sm:min-h-0">
+                <a href={telHref(manager.phone)} className="flex min-h-11 items-center gap-3 hover:text-signal sm:min-h-0">
                   <Phone aria-hidden className="size-4 text-signal" />
                   {manager.phone}
                 </a>
@@ -451,7 +436,7 @@ export function Contact({
         </ul>
 
         <p className="mt-10 flex flex-wrap gap-x-10 gap-y-2 text-[1.0625rem]">
-          <a href={`tel:${v2Site.phone.replace(/[^+\d]/g, "")}`} className="flex min-h-11 items-center gap-3 font-semibold hover:text-signal">
+          <a href={telHref(v2Site.phone)} className="flex min-h-11 items-center gap-3 font-semibold hover:text-signal">
             <Phone aria-hidden className="size-5 text-signal" />
             {v2Site.phone}
           </a>

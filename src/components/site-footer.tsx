@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import logo from "@/assets/brand/logo-dark.png";
 import { contactHref, navGroups } from "@/content/nav";
-import { buyerSnapshot, v2Site } from "@/content/site";
+import { buyerSnapshot, telHref, v2Site } from "@/content/site";
 
 const address = ["4211 Pleasant Valley Road, Suite 230", "Chantilly, VA 20151"];
 
@@ -26,7 +26,7 @@ export function SiteFooter() {
                 </span>
               ))}
               <a
-                href={`tel:${v2Site.phone.replace(/[^+\d]/g, "")}`}
+                href={telHref(v2Site.phone)}
                 className="mt-3 flex min-h-11 items-center font-semibold text-ink hover:text-federal sm:min-h-0"
               >
                 {v2Site.phone}

@@ -19,17 +19,7 @@ import handshake from "@/assets/photos/handshake.jpg";
 import team from "@/assets/photos/team.jpg";
 import { Contact } from "@/components/home/sections";
 import { PageHero, Section, SectionHeading } from "@/components/page-parts";
-import {
-  about,
-  certificationsIntro,
-  jointVenture,
-  jointVentures,
-  leadership,
-  leadershipContacts,
-  leadershipIntro,
-  storyMilestones,
-  v2Certifications,
-} from "@/content/site";
+import { about, certificationsIntro, jointVenture, jointVentures, leadership, leadershipContacts, leadershipIntro, storyMilestones, telHref, v2Certifications } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -181,7 +171,7 @@ export default function AboutPage() {
                 </ul>
                 {contact ? (
                   <p className="mt-6 flex flex-wrap gap-x-8 gap-y-1 border-t border-line pt-5 text-[0.975rem]">
-                    <a href={`tel:+1${contact.phone.replace(/\D/g, "")}`} className="flex min-h-11 items-center gap-2.5 font-medium hover:text-federal">
+                    <a href={telHref(contact.phone)} className="flex min-h-11 items-center gap-2.5 font-medium hover:text-federal">
                       <Phone aria-hidden className="size-4 text-signal-deep" />
                       {contact.phone}
                     </a>

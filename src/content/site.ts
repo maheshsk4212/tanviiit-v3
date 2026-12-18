@@ -19,13 +19,16 @@
 const unsplash = (id: string, width = 1600) =>
   `https://images.unsplash.com/${id}?w=${width}&q=85&auto=format&fit=crop`;
 
+/** A "tel:" link for a US phone number written as "(703) 260-6848". */
+export const telHref = (phone: string) => `tel:+1${phone.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "")}`;
+
 export const v2Site = {
   name: "Tanvi IT Solutions",
   legalName: "Tanvi IT Solutions Inc.",
-  tagline: "Technology. Talent. Trust.",
+  tagline: "Mission-Focused. Technology-Driven. Results-Oriented.",
   founded: 2008,
   hq: "Chantilly, Virginia",
-  phone: "+1 (703) 864-7551",
+  phone: "(703) 864-7551",
   email: "info@tanviit.com",
 };
 
@@ -326,7 +329,8 @@ export const about = {
   ],
   promise: "The right people + the right technology + the right approach = better outcomes",
   closing: {
-    headline: "Ready to solve what's next?",
+    headline:
+      "Building Stronger Federal Partnerships Through Technology, Talent and Trusted Delivery.",
     body: "Whether you are modernizing a mission-critical application, transforming enterprise data, adopting cloud technologies, strengthening cybersecurity, or seeking a trusted technology partner, Tanvi IT brings the expertise and commitment to help move your mission forward.",
   },
 };
@@ -449,25 +453,25 @@ export const sewpVi = {
     {
       role: "SEWP Program Manager",
       name: "Eswara Prasad Gatamaneni",
-      phone: "703-574-2108",
+      phone: "(703) 574-2108",
       email: "prasad@tanviit.com",
     },
     {
       role: "SEWP Deputy Program Manager",
       name: "Nagoor Inaganti",
-      phone: "703-864-7551",
+      phone: "(703) 260-6848",
       email: "nagoor@tanviit.com",
     },
     {
       role: "Quotes and Sales",
       name: "Nagoor Inaganti",
-      phone: "703-864-7551",
+      phone: "(703) 260-6848",
       email: "nagoor@tanviit.com",
     },
     {
       role: "Warranty / Technical / Software / Post-Delivery Support",
       name: "Nagoor Inaganti",
-      phone: "703-864-7551",
+      phone: "(703) 260-6848",
       email: "nagoor@tanviit.com",
     },
   ],
@@ -994,6 +998,6 @@ export const storyMilestones = [
 
 /** Direct contacts for the leadership team, as published in the SEWP VI guide. */
 export const leadershipContacts: Record<string, { email: string; phone: string }> = {
-  "Nagoor Inaganti": { email: "nagoor@tanviit.com", phone: "703-864-7551" },
-  "Eswara Prasad Gatamaneni": { email: "prasad@tanviit.com", phone: "703-574-2108" },
+  "Nagoor Inaganti": { email: "nagoor@tanviit.com", phone: "(703) 260-6848" },
+  "Eswara Prasad Gatamaneni": { email: "prasad@tanviit.com", phone: "(703) 574-2108" },
 };

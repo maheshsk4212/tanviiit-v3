@@ -6,7 +6,7 @@ import earth from "@/assets/photos/earth.jpg";
 import { CopyValue } from "@/components/copy-value";
 import { Contact } from "@/components/home/sections";
 import { PageHero, Section, SectionHeading } from "@/components/page-parts";
-import { sewpVi } from "@/content/site";
+import { sewpVi, telHref } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "NASA SEWP VI, Category C",
@@ -106,7 +106,7 @@ export default function SewpViPage() {
               <p className="text-sm font-semibold text-federal">{manager.role}</p>
               <p className="display mt-2 text-xl">{manager.name}</p>
               <p className="mt-4 flex flex-col gap-1 text-[0.975rem]">
-                <a href={`tel:+1${manager.phone.replace(/\D/g, "")}`} className="flex min-h-11 items-center gap-3 font-medium hover:text-federal sm:min-h-8">
+                <a href={telHref(manager.phone)} className="flex min-h-11 items-center gap-3 font-medium hover:text-federal sm:min-h-8">
                   <Phone aria-hidden className="size-4 text-signal-deep" />
                   {manager.phone}
                 </a>

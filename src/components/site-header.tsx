@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/accordion";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { contactHref, navGroups, navPlain, type NavGroup } from "@/content/nav";
-import { heroAward, v2Site } from "@/content/site";
+import { heroAward, telHref, v2Site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 /** The picture and message at the right of each open panel. */
@@ -407,7 +407,7 @@ function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
           <ArrowRight aria-hidden className="size-4" />
         </Link>
         <p className="text-sm text-steel">
-          <a href={`tel:${v2Site.phone.replace(/[^+\d]/g, "")}`} className="font-semibold text-ink">
+          <a href={telHref(v2Site.phone)} className="font-semibold text-ink">
             {v2Site.phone}
           </a>
           <span className="mx-2" aria-hidden>

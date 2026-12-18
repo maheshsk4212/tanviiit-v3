@@ -4,7 +4,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { contactRoutes as routes } from "@/content/nav";
 import { PageHero, Section } from "@/components/page-parts";
-import { about, contactPaths, v2Site } from "@/content/site";
+import { about, contactPaths, telHref, v2Site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -14,15 +14,12 @@ export const metadata: Metadata = {
 
 const address = ["4211 Pleasant Valley Road, Suite 230", "Chantilly, VA 20151"];
 
-const headline =
-  "Building Stronger Federal Partnerships Through Technology, Talent and Trusted Delivery.";
-
 export default function ContactPage() {
   return (
     <>
       <PageHero
         kicker="Contact"
-        title={headline}
+        title={about.closing.headline}
         lead={about.closing.body}
         crumbs={[{ label: "Contact" }]}
       />
@@ -48,7 +45,7 @@ export default function ContactPage() {
               <p className="display mt-2 text-xl">{v2Site.legalName}</p>
               <p className="mt-1 text-sm text-white/70">Corporate point of contact</p>
               <p className="mt-4 flex flex-col text-[0.975rem]">
-                <a href={`tel:${v2Site.phone.replace(/[^+\d]/g, "")}`} className="flex min-h-11 items-center gap-3 hover:text-signal">
+                <a href={telHref(v2Site.phone)} className="flex min-h-11 items-center gap-3 hover:text-signal">
                   <Phone aria-hidden className="size-4 text-signal" />
                   {v2Site.phone}
                 </a>

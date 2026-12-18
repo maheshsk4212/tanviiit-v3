@@ -6,7 +6,7 @@ import capitol from "@/assets/photos/capitol.jpg";
 import { CopyValue } from "@/components/copy-value";
 import { Contact } from "@/components/home/sections";
 import { PageHero, Section, SectionHeading } from "@/components/page-parts";
-import { gsaMas, vehicleProfiles } from "@/content/site";
+import { gsaMas, telHref, vehicleProfiles } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "GSA MAS",
@@ -131,7 +131,7 @@ export default function GsaMasPage() {
               <p className="mt-1 text-sm text-white/70">{contact.role}</p>
               <p className="mt-5 flex flex-col text-[1.0625rem]">
                 <a
-                  href={`tel:+1${contact.phone.replace(/\D/g, "")}`}
+                  href={telHref(contact.phone)}
                   className="flex min-h-11 items-center gap-3 hover:text-signal"
                 >
                   <Phone aria-hidden className="size-4 text-signal" />

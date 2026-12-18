@@ -59,7 +59,7 @@ const organization = {
   foundingDate: String(v2Site.founded),
   description,
   email: v2Site.email,
-  telephone: v2Site.phone,
+  telephone: `+1 ${v2Site.phone}`,
   address: {
     "@type": "PostalAddress",
     streetAddress: "4211 Pleasant Valley Road, Suite 230",
