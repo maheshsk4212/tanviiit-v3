@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Mail, Phone } from "lucide-react";
+import { ArrowRight, Download, FileText, Mail, Phone } from "lucide-react";
 
 import earth from "@/assets/photos/earth.jpg";
 import { CopyValue } from "@/components/copy-value";
@@ -17,10 +17,12 @@ export const metadata: Metadata = {
 const copyable = new Set(["Contract number", "UEI"]);
 
 /**
- * NEEDS-CONTENT: the ordering guide PDF (sewpVi.orderingGuide.href). The file
- * was not supplied, so the page names the guide's version but does not link
- * to it. Add the PDF to /public and a download button here.
+ * The ordering guide PDF lives in /public, so it needs the base path added by
+ * hand. NASA's onboarding instructions require it to be easy to find, so it is
+ * offered at the top of the page and again after the Fair Opportunity clause.
  */
+const guideHref = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${sewpVi.orderingGuide.href}`;
+const guideFileName = "Tanvi IT Solutions - NASA SEWP VI Category C Ordering Guide.pdf";
 export default function SewpViPage() {
   return (
     <>
@@ -36,6 +38,10 @@ export default function SewpViPage() {
             See how to order
             <ArrowRight aria-hidden className="size-4" />
           </Link>
+          <a href={guideHref} download={guideFileName} className="btn btn-ghost-light max-sm:w-full">
+            <Download aria-hidden className="size-4" />
+            Download the ordering guide (PDF)
+          </a>
           <Link href="#contacts" className="btn btn-ghost-light max-sm:w-full">
             Find a point of contact
           </Link>
@@ -64,7 +70,12 @@ export default function SewpViPage() {
                 </div>
               ))}
             </dl>
-            <p className="mt-4 text-sm text-steel">Ordering guide: {sewpVi.orderingGuide.version}</p>
+            <p className="mt-4 text-sm text-steel">
+              <a href={guideHref} download={guideFileName} className="font-semibold text-federal underline underline-offset-4">
+                Ordering guide (PDF)
+              </a>
+              : {sewpVi.orderingGuide.version}
+            </p>
           </div>
         </div>
       </Section>
@@ -146,6 +157,27 @@ export default function SewpViPage() {
               <p key={paragraph.slice(0, 40)}>{paragraph}</p>
             ))}
           </div>
+        </div>
+
+        <div
+          id="ordering-guide"
+          className="mt-16 flex flex-col gap-6 rounded-lg bg-ink p-7 text-white sm:flex-row sm:items-center sm:justify-between lg:p-10"
+        >
+          <div className="flex items-start gap-5">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-md bg-white/10">
+              <FileText aria-hidden className="size-6 text-signal" />
+            </span>
+            <div>
+              <h2 className="display text-2xl">NASA SEWP VI Ordering Guide</h2>
+              <p className="mt-2 text-white/75">
+                Category C, contract 80TECH26D0642. PDF, {sewpVi.orderingGuide.version}.
+              </p>
+            </div>
+          </div>
+          <a href={guideHref} download={guideFileName} className="btn btn-signal shrink-0 max-sm:w-full">
+            <Download aria-hidden className="size-4" />
+            Download PDF
+          </a>
         </div>
       </Section>
 
