@@ -425,7 +425,7 @@ export const jointVenture = {
   partners: "Tanvi IT Solutions Inc. + AAC LLC",
   url: "https://www.tafederal.com",
   body: [
-    "TA Federal LLC and TA Federal 2 LLC both are an SBA-approved 8(a) Mentor–Protégé Joint Venture formed by Tanvi IT Solutions Inc. and AAC LLC The partnership brings together complementary expertise in federal IT services, application development, modernization, and enterprise technology solutions to support the evolving needs of government customers.",
+    "TA Federal LLC and TA Federal 2 LLC both are an SBA-approved 8(a) Mentor–Protégé Joint Venture formed by Tanvi IT Solutions Inc. and AAC LLC. The partnership brings together complementary expertise in federal IT services, application development, modernization, and enterprise technology solutions to support the evolving needs of government customers.",
     "Through this collaboration, TA Federal combines Tanvi IT's strengths in application development and modernization with AAC's extensive experience in federal IT operations, infrastructure, and technology services. Together, the companies leverage their combined capabilities, technical expertise, and federal contracting experience to deliver mission-focused solutions to government agencies.",
     "As a joint venture, TA Federal is positioned to support federal customers with technology solutions that advance operational efficiency, strengthen IT capabilities, and help agencies achieve their mission objectives.",
   ],
