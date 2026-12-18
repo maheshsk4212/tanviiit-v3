@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import business from "@/assets/photos/business.jpg";
-import columns from "@/assets/photos/columns.jpg";
+import government from "@/assets/photos/government.jpg";
 import health from "@/assets/photos/health.jpg";
 import servers from "@/assets/photos/servers.jpg";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -13,7 +13,7 @@ import { sectorTabs } from "@/content/site";
 
 /** Local copies of the photographs the content file assigns to each sector. */
 const photos: Record<string, { src: StaticImageData; alt: string }> = {
-  government: { src: columns, alt: "Classical columns of a federal building, seen from below" },
+  government: { src: government, alt: "Marble columns of a federal building, seen from below against a blue sky" },
   defense: { src: servers, alt: "Rows of servers in a data center" },
   health: { src: health, alt: "A clinician working at a laptop beside a stethoscope" },
   commercial: { src: business, alt: "Colleagues reviewing figures together at a desk" },
