@@ -135,7 +135,7 @@ export default function SewpViPage() {
       <Section id="fair-opportunity">
         <div className="grid gap-x-16 gap-y-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeading kicker="Contract language" title="Fair opportunity" />
+            <SectionHeading kicker="Contract language" title="Fair Opportunity" />
             <p className="mt-6 text-[0.975rem] leading-relaxed text-steel">
               Reproduced as written in the contract.
             </p>
