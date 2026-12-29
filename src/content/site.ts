@@ -61,44 +61,52 @@ export const valueProposition = [
   "As a trusted technology partner, Tanvi IT works alongside government and commercial organizations to provide objective expertise, innovative solutions, and practical guidance that drive meaningful results. Our collaborative approach combines technical excellence with a clear understanding of mission and business needs—helping organizations modernize operations, improve performance, strengthen capabilities, and achieve sustainable outcomes.",
 ];
 
-/** The eight homepage capability cards. */
+/** The eight homepage capability cards. Each slug is a page in solutionAreas. */
 export const capabilities = [
   {
+    slug: "application-development-modernization",
     name: "Application Modernization",
     description:
       "Modernize legacy applications and platforms to improve performance, scalability, security, and mission agility.",
   },
   {
+    slug: "data-analytics",
     name: "Data & Analytics",
     description:
       "Transform complex data into actionable insights through data integration, engineering, analytics, and intelligent reporting.",
   },
   {
+    slug: "cloud-devsecops",
     name: "Cloud & DevSecOps",
     description:
       "Accelerate secure cloud adoption and software delivery through automation, continuous integration, and modern DevSecOps practices.",
   },
   {
+    slug: "cybersecurity",
     name: "Cybersecurity",
     description:
       "Protect mission-critical systems, applications, and data through proactive cybersecurity, risk management, and security engineering.",
   },
   {
+    slug: "enterprise-architecture",
     name: "Enterprise Architecture",
     description:
       "Align technology, systems, and infrastructure with organizational goals through scalable architecture and modernization strategies.",
   },
   {
+    slug: "software-engineering",
     name: "Software Engineering",
     description:
       "Design, develop, integrate, and maintain secure, reliable software solutions built around mission and business requirements.",
   },
   {
+    slug: "quality-engineering",
     name: "Quality Engineering",
     description:
       "Improve solution reliability and performance through automated testing, quality assurance, continuous validation, and engineering excellence.",
   },
   {
+    slug: "emerging-technologies",
     name: "Emerging Technologies",
     description:
       "Harness AI, automation, and other emerging technologies to solve complex challenges, enhance capabilities, and create measurable value.",
@@ -114,104 +122,455 @@ export const capabilitiesHero = {
     "We bring together experienced technology professionals, practical engineering, and a problem-solving mindset to design, develop, modernize, integrate, test, analyze, and continuously improve technology environments. From transforming legacy applications and making data more useful to automating software delivery, strengthening architecture, validating solutions, and improving system performance, Tanvi IT works alongside its clients to deliver technology solutions that create lasting value.",
 };
 
-/** The six solution areas on the capabilities landing page. */
+/**
+ * The eight solution areas, in the client's order. Overviews and core services
+ * are reproduced as written in "Revised Content for Capability Section - Tanvi
+ * IT.docx" (December 2026). That document has no one-line summary, so each
+ * `description` is the client's own line from the homepage card.
+ */
 export const solutionAreas = [
   {
     slug: "application-development-modernization",
-    image: unsplash("photo-1687603917313-ccae1a289a9d"),
-    imageAlt: "Source code open on a developer's monitor",
     name: "Application Development & Modernization",
     description:
-      "Develop, enhance, integrate, and modernize applications to support changing mission and business requirements.",
+      "Modernize legacy applications and platforms to improve performance, scalability, security, and mission agility.",
+    overview: [
+      "Tanvi IT delivers application development and modernization solutions that help government agencies and commercial organizations transform legacy systems, streamline business processes, and respond to evolving mission requirements.",
+      "We support the full application lifecycle, from requirements analysis and solution design to development, integration, deployment, maintenance, and continuous enhancement. Our approach combines modern software development practices, scalable architectures, and secure engineering principles to build applications that are reliable, adaptable, and aligned with organizational objectives.",
+      "Whether enhancing existing applications or developing new digital solutions, we focus on improving system performance, interoperability, maintainability, and the overall user experience while minimizing disruption to ongoing operations.",
+    ],
     services: [
-      "Application Development",
-      "Application Modernization",
-      "Legacy Transformation",
-      "Software Design & Development",
-      "Application Integration",
-      "Maintenance & Enhancement",
+      {
+        name: "Custom Application Development",
+        description:
+          "Design and development of business applications tailored to functional, operational, and mission-specific requirements.",
+      },
+      {
+        name: "Legacy Application Modernization",
+        description:
+          "Assessment, enhancement, and transformation of legacy applications to improve performance, maintainability, scalability, and security.",
+      },
+      {
+        name: "Application Re-engineering",
+        description:
+          "Refactoring, restructuring, and optimizing existing applications to address technical debt and evolving technology requirements.",
+      },
+      {
+        name: "Application Integration",
+        description:
+          "Integration of enterprise applications, platforms, databases, and external systems to enable seamless information exchange.",
+      },
+      {
+        name: "API Development & Integration",
+        description:
+          "Development and integration of APIs and services to support interoperability and connected digital environments.",
+      },
+      {
+        name: "Application Maintenance & Support",
+        description:
+          "Ongoing application support, troubleshooting, performance optimization, enhancements, and lifecycle management.",
+      },
+      {
+        name: "Agile Application Delivery",
+        description:
+          "Implementation of iterative development methodologies, continuous feedback, and incremental solution delivery.",
+      },
     ],
   },
   {
     slug: "data-analytics",
-    image: unsplash("photo-1551288049-bebda4e38f71"),
-    imageAlt: "Analytics dashboards showing charts and trend lines",
     name: "Data & Analytics",
     description:
-      "Transform data into actionable information through business intelligence, analytics, data engineering, integration, and reporting.",
+      "Transform complex data into actionable insights through data integration, engineering, analytics, and intelligent reporting.",
+    overview: [
+      "Tanvi IT helps organizations unlock the value of enterprise data through data engineering, business intelligence, analytics, and reporting solutions. We support the transformation of fragmented and complex data environments into structured, accessible, and actionable information that enables informed decision-making.",
+      "Our capabilities span the data lifecycle, including data acquisition, integration, architecture, management, warehousing, analysis, and visualization. We help organizations improve data quality, establish consistent reporting practices, and develop analytical solutions that provide greater visibility into business operations and mission performance.",
+      "By combining data management expertise with modern analytical approaches, Tanvi IT enables agencies and enterprises to make better use of their information assets.",
+    ],
     services: [
-      "Business Intelligence",
-      "Data Analytics",
-      "Data Engineering",
-      "Data Integration",
-      "Data Architecture",
-      "Data Warehousing",
-      "Reporting & Dashboards",
+      {
+        name: "Data Engineering",
+        description:
+          "Design and implementation of data pipelines, processing workflows, and data transformation solutions.",
+      },
+      {
+        name: "Data Integration",
+        description:
+          "Integration of data from multiple enterprise systems, applications, and disparate sources to establish unified information environments.",
+      },
+      {
+        name: "Business Intelligence (BI)",
+        description:
+          "Development of business intelligence solutions that support operational monitoring, performance measurement, and management reporting.",
+      },
+      {
+        name: "Data Analytics",
+        description:
+          "Analysis of structured and unstructured data to identify trends, patterns, operational insights, and opportunities for improvement.",
+      },
+      {
+        name: "Data Warehousing",
+        description:
+          "Design, development, and optimization of data warehouses and centralized data repositories.",
+      },
+      {
+        name: "Data Architecture & Management",
+        description:
+          "Development of data models, data structures, management practices, and architectures that support reliable information access.",
+      },
+      {
+        name: "Dashboards & Visualization",
+        description:
+          "Development of interactive dashboards, visual reports, and analytical tools to communicate complex information effectively.",
+      },
+      {
+        name: "Data Quality & Governance",
+        description:
+          "Support for data validation, consistency, integrity, and governance practices to improve trust in organizational data.",
+      },
     ],
   },
   {
-    slug: "devops-cloud-enablement",
-    image: unsplash("photo-1558494949-ef010cbdcc31"),
-    imageAlt: "Rows of servers in a data center",
-    name: "DevOps & Cloud Enablement",
+    slug: "cloud-devsecops",
+    name: "Cloud & DevSecOps",
     description:
-      "Improve software delivery and technology operations through DevOps practices, automation, and cloud-oriented engineering approaches.",
+      "Accelerate secure cloud adoption and software delivery through automation, continuous integration, and modern DevSecOps practices.",
+    overview: [
+      "Tanvi IT supports organizations in modernizing technology infrastructure and accelerating software delivery through cloud engineering, DevOps automation, and integrated security practices.",
+      "We help organizations improve the way applications are developed, tested, deployed, and maintained by implementing automated development and delivery workflows, infrastructure automation, and continuous integration and continuous delivery (CI/CD) practices.",
+      "Our cloud and DevSecOps approach emphasizes scalability, operational resilience, security integration, and repeatable deployment processes. By embedding security and quality considerations throughout the development lifecycle, we help organizations establish efficient and reliable technology delivery environments.",
+    ],
     services: [
-      "DevOps",
-      "CI/CD",
-      "Build & Release Automation",
-      "Deployment Automation",
-      "Infrastructure Automation",
-      "Cloud Enablement",
-      "Cloud Migration Support",
+      {
+        name: "Cloud Adoption & Enablement",
+        description:
+          "Support for cloud readiness assessments, migration planning, cloud implementation, and modernization initiatives.",
+      },
+      {
+        name: "Cloud Infrastructure Engineering",
+        description:
+          "Design, configuration, and optimization of scalable cloud infrastructure environments.",
+      },
+      {
+        name: "DevOps Implementation",
+        description:
+          "Establishment of collaborative development and operations practices to improve software delivery and operational efficiency.",
+      },
+      {
+        name: "CI/CD Pipeline Engineering",
+        description:
+          "Design and implementation of automated build, integration, testing, and deployment pipelines.",
+      },
+      {
+        name: "Infrastructure as Code (IaC)",
+        description:
+          "Automation of infrastructure provisioning, configuration, and environment management.",
+      },
+      {
+        name: "Containerization & Orchestration",
+        description:
+          "Support for container-based application deployment and orchestration environments.",
+      },
+      {
+        name: "DevSecOps Integration",
+        description:
+          "Integration of security controls, automated security testing, and vulnerability management practices into software development and delivery pipelines.",
+      },
+      {
+        name: "Configuration & Release Management",
+        description:
+          "Standardization and automation of application configuration, version control, deployment, and release processes.",
+      },
+      {
+        name: "Cloud Operations & Optimization",
+        description:
+          "Support for cloud monitoring, performance optimization, resource utilization, and operational reliability.",
+      },
+    ],
+  },
+  {
+    slug: "cybersecurity",
+    name: "Cybersecurity",
+    description:
+      "Protect mission-critical systems, applications, and data through proactive cybersecurity, risk management, and security engineering.",
+    overview: [
+      "Tanvi IT supports organizations in protecting their information systems, applications, infrastructure, and digital assets through security-focused engineering, risk management, and cybersecurity support services.",
+      "We help organizations identify security risks, strengthen technical safeguards, and integrate security considerations into enterprise technology environments and application development lifecycles. Our approach emphasizes proactive risk identification, secure system design, vulnerability management, and alignment with applicable security policies, standards, and regulatory requirements.",
+      "By incorporating security into technology planning, implementation, and operations, Tanvi IT helps organizations improve their security posture and maintain the confidentiality, integrity, and availability of critical information systems.",
+    ],
+    services: [
+      {
+        name: "Cybersecurity Assessments",
+        description:
+          "Support for identifying security weaknesses, evaluating technology risks, and assessing existing security controls.",
+      },
+      {
+        name: "Security Engineering",
+        description:
+          "Design and implementation support for security controls across applications, infrastructure, and enterprise environments.",
+      },
+      {
+        name: "Vulnerability Management",
+        description:
+          "Identification, assessment, prioritization, and remediation support for system and application vulnerabilities.",
+      },
+      {
+        name: "Application Security",
+        description:
+          "Integration of secure coding practices, application security testing, and security reviews throughout the software development lifecycle.",
+      },
+      {
+        name: "Identity & Access Management (IAM)",
+        description:
+          "Support for identity governance, authentication, authorization, access controls, and privileged access management.",
+      },
+      {
+        name: "Security Compliance & Risk Management",
+        description:
+          "Support for security documentation, control assessments, risk tracking, and alignment with applicable frameworks and organizational requirements.",
+      },
+      {
+        name: "Security Monitoring & Incident Support",
+        description:
+          "Support for security event monitoring, incident analysis, response coordination, and continuous improvement of security operations.",
+      },
+      {
+        name: "Infrastructure & Cloud Security",
+        description:
+          "Implementation support for secure configurations, access controls, network protection, and cloud security practices.",
+      },
+      {
+        name: "DevSecOps & Security Automation",
+        description:
+          "Integration of automated security checks, vulnerability scanning, and security controls into CI/CD pipelines.",
+      },
     ],
   },
   {
     slug: "enterprise-architecture",
-    image: unsplash("photo-1522071820081-009f0129c71c"),
-    imageAlt: "A team planning around a shared table",
-    name: "Enterprise Architecture & Technology Strategy",
+    name: "Enterprise Architecture",
     description:
-      "Connect applications, data, infrastructure, and technology strategy to create scalable and adaptable environments.",
+      "Align technology, systems, and infrastructure with organizational goals through scalable architecture and modernization strategies.",
+    overview: [
+      "Tanvi IT provides enterprise architecture and technology advisory services that help organizations align their IT environments with strategic priorities, business objectives, and mission requirements.",
+      "We support the assessment, planning, and design of enterprise technology environments by examining how applications, data, infrastructure, platforms, and integration services work together. Our approach helps organizations establish scalable technology architectures, address system complexity, identify modernization opportunities, and develop practical roadmaps for future-state environments.",
+      "Through architecture planning, technical assessments, and systems integration strategies, we help organizations make informed technology decisions while improving interoperability, reducing duplication, and supporting long-term technology sustainability.",
+    ],
     services: [
-      "Enterprise Architecture",
-      "Solution Architecture",
-      "Technology Assessments",
-      "Systems Integration",
-      "Modernization Roadmaps",
-      "Technology Planning",
+      {
+        name: "Enterprise Architecture",
+        description:
+          "Development and assessment of enterprise architecture models that align technology investments with organizational goals.",
+      },
+      {
+        name: "Solution Architecture",
+        description:
+          "Design of scalable, secure, and interoperable technology solutions based on functional and technical requirements.",
+      },
+      {
+        name: "Current-State & Future-State Assessments",
+        description:
+          "Evaluation of existing technology environments and definition of target architecture models.",
+      },
+      {
+        name: "Technology Strategy & Roadmapping",
+        description:
+          "Development of technology roadmaps, modernization strategies, and implementation plans.",
+      },
+      {
+        name: "Systems Integration Architecture",
+        description:
+          "Architectural planning and integration of applications, databases, infrastructure, and enterprise platforms.",
+      },
+      {
+        name: "Application & Data Architecture",
+        description:
+          "Design and assessment of application structures, data models, integration patterns, and information flows.",
+      },
+      {
+        name: "Infrastructure Architecture",
+        description:
+          "Planning and design support for enterprise infrastructure, cloud platforms, and technology environments.",
+      },
+      {
+        name: "Technology Assessments & Optimization",
+        description:
+          "Evaluation of existing systems to identify performance gaps, technical risks, redundancies, and opportunities for improvement.",
+      },
     ],
   },
   {
-    slug: "quality-engineering-ivv",
-    image: unsplash("photo-1605379399642-870262d3d051"),
-    imageAlt: "A developer's workstation with code on screen",
-    name: "Quality Engineering, IV&V & Testing",
+    slug: "software-engineering",
+    name: "Software Engineering",
     description:
-      "Improve reliability, performance, maintainability, and scalability through structured quality engineering and testing.",
+      "Design, develop, integrate, and maintain secure, reliable software solutions built around mission and business requirements.",
+    overview: [
+      "Tanvi IT delivers software engineering services that support the design, development, integration, and continuous improvement of enterprise and mission-critical software solutions.",
+      "Our engineering approach combines sound software design principles, structured development methodologies, secure coding practices, and collaborative delivery models to address complex technical and business requirements.",
+      "From backend development and frontend engineering to API integration and software maintenance, we support the development of reliable, maintainable, and scalable software solutions throughout the application lifecycle. Our teams emphasize engineering discipline, code quality, interoperability, and alignment with evolving technology needs.",
+    ],
     services: [
-      "Independent Verification & Validation (IV&V)",
-      "Test Automation",
-      "Functional & Regression Testing",
-      "Performance Testing",
-      "Performance Engineering",
-      "Test Strategy",
+      {
+        name: "Full-Stack Software Development",
+        description:
+          "Development of end-to-end software solutions across frontend, backend, and application layers.",
+      },
+      {
+        name: "Backend Engineering",
+        description:
+          "Development of application services, business logic, databases, and server-side components.",
+      },
+      {
+        name: "Frontend Development",
+        description:
+          "Design and development of responsive, accessible, and user-focused application interfaces.",
+      },
+      {
+        name: "API & Microservices Development",
+        description:
+          "Engineering of APIs, reusable services, and modular application components to support interoperability and scalability.",
+      },
+      {
+        name: "Database Engineering",
+        description:
+          "Design, development, optimization, and maintenance of database solutions.",
+      },
+      {
+        name: "Systems Integration",
+        description:
+          "Integration of software applications, enterprise platforms, and third-party services.",
+      },
+      {
+        name: "Secure Software Engineering",
+        description:
+          "Application of secure coding principles, code reviews, and security-focused development practices.",
+      },
+      {
+        name: "Agile Software Development",
+        description:
+          "Iterative software engineering using collaborative development, continuous feedback, and incremental delivery.",
+      },
+      {
+        name: "Software Maintenance & Enhancement",
+        description:
+          "Ongoing troubleshooting, defect resolution, performance improvements, and application enhancements.",
+      },
+    ],
+  },
+  {
+    slug: "quality-engineering",
+    name: "Quality Engineering",
+    description:
+      "Improve solution reliability and performance through automated testing, quality assurance, continuous validation, and engineering excellence.",
+    overview: [
+      "Tanvi IT provides quality engineering, independent verification and validation (IV&V), and software testing services to help organizations ensure that technology solutions meet defined functional, technical, performance, and operational requirements.",
+      "We apply structured testing methodologies and quality assurance practices throughout the software development lifecycle to identify defects early, validate system behavior, and improve overall solution reliability.",
+      "Our approach extends beyond traditional testing by incorporating test automation, performance engineering, continuous validation, and independent assessments. We help organizations establish measurable quality standards and deliver technology solutions that perform consistently under real-world operational conditions.",
+    ],
+    services: [
+      {
+        name: "Quality Assurance & Test Strategy",
+        description:
+          "Development of quality management approaches, test strategies, plans, and validation methodologies.",
+      },
+      {
+        name: "Independent Verification & Validation (IV&V)",
+        description:
+          "Independent assessment of software products, development processes, and system performance against defined requirements.",
+      },
+      {
+        name: "Functional & Regression Testing",
+        description:
+          "Validation of application functionality, business workflows, and system changes.",
+      },
+      {
+        name: "Test Automation",
+        description:
+          "Design and implementation of automated testing frameworks and reusable test scripts.",
+      },
+      {
+        name: "Performance & Load Testing",
+        description:
+          "Evaluation of application responsiveness, scalability, stability, and behavior under varying workloads.",
+      },
+      {
+        name: "Performance Engineering",
+        description:
+          "Identification and resolution of performance bottlenecks to improve application efficiency and reliability.",
+      },
+      {
+        name: "Integration & System Testing",
+        description:
+          "Validation of interfaces, system components, integrations, and end-to-end workflows.",
+      },
+      {
+        name: "User Acceptance Testing (UAT) Support",
+        description:
+          "Support for business users in validating application functionality and readiness.",
+      },
+      {
+        name: "Continuous Testing & Quality Monitoring",
+        description:
+          "Integration of automated testing and quality checkpoints into CI/CD pipelines and software delivery processes.",
+      },
     ],
   },
   {
     slug: "emerging-technologies",
-    image: unsplash("photo-1457364887197-9150188c107b"),
-    imageAlt: "A rocket launch climbing through the sky",
     name: "Emerging Technologies & Innovation",
     description:
-      "Evaluate and apply emerging technologies and innovative approaches to address evolving technology challenges and create practical value.",
+      "Harness AI, automation, and other emerging technologies to solve complex challenges, enhance capabilities, and create measurable value.",
+    overview: [
+      "Tanvi IT helps organizations explore and adopt emerging technologies and innovative engineering approaches to address evolving mission requirements and complex business challenges.",
+      "We support technology evaluation, research, prototyping, and proof-of-concept initiatives that enable organizations to assess new capabilities before making broader technology investments. Our focus is on identifying practical applications of emerging technologies, evaluating their feasibility, and translating innovation opportunities into solutions that deliver measurable organizational value.",
+      "By combining technical expertise with a mission-focused approach, we help organizations explore new possibilities while considering integration requirements, security, scalability, governance, and long-term sustainability.",
+    ],
     services: [
-      "Emerging Technology Evaluation",
-      "Research & Development",
-      "Proofs of Concept",
-      "Innovation & Prototyping",
-      "Intelligent Automation",
-      "Technology Evaluation",
+      {
+        name: "Artificial Intelligence (AI) & Machine Learning (ML)",
+        description:
+          "Exploration and implementation support for AI/ML applications that enhance automation, analytics, and operational decision-making.",
+      },
+      {
+        name: "Generative AI Solutions",
+        description:
+          "Evaluation and development support for responsible generative AI applications, including knowledge assistance, content processing, and intelligent information retrieval.",
+      },
+      {
+        name: "Intelligent Automation",
+        description:
+          "Application of automation technologies to streamline repetitive workflows, improve productivity, and reduce manual effort.",
+      },
+      {
+        name: "Robotic Process Automation (RPA)",
+        description:
+          "Automation of rule-based business processes and repetitive operational activities.",
+      },
+      {
+        name: "Emerging Technology Assessments",
+        description:
+          "Evaluation of new technologies, platforms, and tools for applicability, feasibility, and organizational value.",
+      },
+      {
+        name: "Research & Development",
+        description:
+          "Technical exploration and experimentation to identify innovative approaches to complex technology challenges.",
+      },
+      {
+        name: "Proof of Concept (PoC) Development",
+        description:
+          "Development of prototypes and proof-of-concept solutions to validate technical feasibility and business value.",
+      },
+      {
+        name: "Technology Prototyping & Integration",
+        description:
+          "Design and testing of innovative solutions and integration approaches within existing technology environments.",
+      },
+      {
+        name: "Innovation Roadmaps",
+        description:
+          "Identification of technology opportunities and development of practical adoption strategies.",
+      },
     ],
   },
 ];

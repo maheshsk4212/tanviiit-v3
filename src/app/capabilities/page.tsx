@@ -48,7 +48,7 @@ export default function CapabilitiesPage() {
         <div className="grid items-end gap-x-16 gap-y-6 lg:grid-cols-12">
           <SectionHeading
             kicker="Solution areas"
-            title="Six areas, from the first line of code to the last test"
+            title="Eight areas, from the first line of code to the last test"
             className="lg:col-span-5"
           />
           <p className="max-w-[44rem] text-[1.0625rem] leading-[1.7] text-steel lg:col-span-7">
@@ -56,7 +56,7 @@ export default function CapabilitiesPage() {
           </p>
         </div>
 
-        <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {solutionAreas.map((area) => {
             const photo = solutionPhotos[area.slug];
             return (
@@ -70,7 +70,7 @@ export default function CapabilitiesPage() {
                       alt=""
                       fill
                       placeholder="blur"
-                      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                      sizes="(min-width: 1024px) 23vw, (min-width: 640px) 45vw, 100vw"
                       className="object-cover transition duration-700 group-hover:scale-[1.03]"
                     />
                   </div>

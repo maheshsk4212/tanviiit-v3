@@ -6,6 +6,8 @@ import code from "@/assets/photos/code.jpg";
 import dashboards from "@/assets/photos/dashboards.jpg";
 import government from "@/assets/photos/government.jpg";
 import health from "@/assets/photos/health.jpg";
+import connectedModules from "@/assets/photos/hero/video-blockchain-network.jpg";
+import digitalCorridor from "@/assets/photos/hero/video-digital-corridor.jpg";
 import launch from "@/assets/photos/launch.jpg";
 import servers from "@/assets/photos/servers.jpg";
 import team from "@/assets/photos/team.jpg";
@@ -23,9 +25,11 @@ export const solutionPhotos: Record<string, Photo> = {
     alt: "Source code open on a developer's monitor",
   },
   "data-analytics": { src: dashboards, alt: "Analytics dashboards showing charts and trend lines" },
-  "devops-cloud-enablement": { src: servers, alt: "Rows of servers in a data center" },
+  "cloud-devsecops": { src: servers, alt: "Rows of servers in a data center" },
+  cybersecurity: { src: digitalCorridor, alt: "Layers of glowing blue digital panels against a dark background" },
   "enterprise-architecture": { src: team, alt: "A team planning around a shared table" },
-  "quality-engineering-ivv": { src: code, alt: "A developer's workstation with code on screen" },
+  "software-engineering": { src: connectedModules, alt: "Glass modules joined by glowing lines of light" },
+  "quality-engineering": { src: code, alt: "A developer's workstation with code on screen" },
   "emerging-technologies": { src: launch, alt: "A rocket's trail arcing through the sky at dusk" },
 };
 

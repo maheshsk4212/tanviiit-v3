@@ -100,7 +100,7 @@ export function Capabilities() {
             return (
               <li key={capability.name} className="bg-white">
                 <Link
-                  href="/capabilities"
+                  href={`/capabilities/${capability.slug}`}
                   className="group relative flex h-full flex-col p-7 transition-colors duration-300 hover:bg-ink hover:text-white lg:p-8"
                 >
                   <span className="flex size-12 items-center justify-center rounded-md bg-mist text-ink transition-colors duration-300 group-hover:bg-signal">

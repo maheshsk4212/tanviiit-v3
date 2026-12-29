@@ -21,11 +21,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return area ? { title: area.name, description: area.description } : {};
 }
 
-/**
- * NEEDS-CONTENT: the client's guide gives each solution area one sentence and
- * a list of services. Past-performance examples and tools for each area would
- * turn these into full pages.
- */
 export default async function SolutionAreaPage({ params }: Props) {
   const { slug } = await params;
   const area = solutionAreas.find((item) => item.slug === slug);
@@ -49,15 +44,27 @@ export default async function SolutionAreaPage({ params }: Props) {
         </Link>
       </PageHero>
 
+      <Section tone="mist">
+        <div className="grid gap-x-16 gap-y-8 lg:grid-cols-12">
+          <SectionHeading kicker={area.name} title="Capability Overview" className="lg:col-span-5" />
+          <div className="max-w-[44rem] space-y-5 text-[1.0625rem] leading-[1.7] text-steel lg:col-span-7">
+            {area.overview.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      </Section>
+
       <Section>
-        <SectionHeading kicker="Services" title="What this area covers" />
+        <SectionHeading kicker="What this area covers" title="Core Services" />
         <ul className="mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {area.services.map((service) => (
-            <li key={service} className="flex items-start gap-4 bg-white p-7">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-mist">
+            <li key={service.name} className="bg-white p-7">
+              <span className="flex size-9 items-center justify-center rounded-md bg-mist">
                 <Check aria-hidden className="size-5 text-ink" />
               </span>
-              <span className="display pt-1 text-lg leading-snug">{service}</span>
+              <h3 className="display mt-5 text-lg leading-snug">{service.name}</h3>
+              <p className="mt-2 text-[0.975rem] leading-relaxed text-steel">{service.description}</p>
             </li>
           ))}
           {/* Blank cells complete the last row, so the grid lines never frame
@@ -78,7 +85,7 @@ export default async function SolutionAreaPage({ params }: Props) {
 
       <Section tone="mist">
         <SectionHeading kicker="Capabilities" title="Other solution areas" />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {others.map((item) => (
             <li key={item.slug}>
               <Link

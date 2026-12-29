@@ -49,9 +49,11 @@ export type NavGroup = {
 const shortNotes: Record<string, string> = {
   "application-development-modernization": "Build, integrate and modernize applications",
   "data-analytics": "BI, engineering, integration and reporting",
-  "devops-cloud-enablement": "CI/CD, automation and cloud migration",
+  "cloud-devsecops": "Cloud engineering, CI/CD and automation",
+  cybersecurity: "Assessments, engineering and compliance",
   "enterprise-architecture": "Architecture, assessments and roadmaps",
-  "quality-engineering-ivv": "IV&V, test automation and performance",
+  "software-engineering": "Full-stack, API and database development",
+  "quality-engineering": "IV&V, test automation and performance",
   "emerging-technologies": "Evaluation, prototypes and automation",
 };
 
@@ -65,7 +67,7 @@ const groups: NavGroup[] = [
     key: "capabilities",
     label: "Capabilities",
     href: "/capabilities",
-    intro: "Six solution areas, delivered by one engineering team from design through testing.",
+    intro: "Eight solution areas, delivered by one engineering team from design through testing.",
     overview: "All capabilities",
     columns: [
       {
