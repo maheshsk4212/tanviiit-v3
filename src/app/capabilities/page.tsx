@@ -23,9 +23,6 @@ export const metadata: Metadata = {
  */
 const heroLead = capabilitiesHero.supporting.split(/(?<=\.)\s+/)[0];
 
-/** The client's statement is two long sentences, set as two columns. */
-const statementColumns = capabilitiesHero.statement.split(/(?<=\.)\s+/);
-
 export default function CapabilitiesPage() {
   return (
     <>
@@ -51,7 +48,7 @@ export default function CapabilitiesPage() {
         <SectionIntro
           kicker="Solution areas"
           title="Eight areas, from the first line of code to the last test"
-          paragraphs={statementColumns}
+          paragraphs={[capabilitiesHero.statement]}
         />
 
         <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

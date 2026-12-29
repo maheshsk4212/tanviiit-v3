@@ -169,7 +169,8 @@ export function SectionHeading({
  * directly under it at a readable line length. Set side by side, a long
  * heading wrapped to four lines and left the text floating beside it.
  *
- * An odd paragraph out leads at a larger size; the rest pair up in columns.
+ * One column, read top to bottom, at 65 to 75 characters a line. The first
+ * paragraph leads at a larger size; any others follow as body text.
  */
 export function SectionIntro({
   kicker,
@@ -180,30 +181,24 @@ export function SectionIntro({
   title: string;
   paragraphs: readonly string[];
 }) {
-  const hasLead = paragraphs.length % 2 === 1;
-  const lead = hasLead ? paragraphs[0] : null;
-  const columns = hasLead ? paragraphs.slice(1) : paragraphs;
+  const [lead, ...rest] = paragraphs;
 
   return (
     <div>
       {kicker ? <p className="kicker">{kicker}</p> : null}
       <h2 className={cn("h-section max-w-[66rem]", kicker && "mt-4")}>{title}</h2>
-      {lead ? (
-        <p
-          className={cn(
-            "lead mt-6 max-w-[46rem] [.on-dark_&]:text-white/75",
-            columns.length ? "text-ink" : "text-steel",
-          )}
-        >
-          {lead}
-        </p>
-      ) : null}
-      {columns.length ? (
-        <div className="mt-8 grid gap-x-16 gap-y-5 text-[1.0625rem] leading-[1.7] text-steel lg:grid-cols-2 [.on-dark_&]:text-white/75">
-          {columns.map((paragraph) => (
-            <p key={paragraph} className="max-w-[40rem]">
-              {paragraph}
-            </p>
+      <p
+        className={cn(
+          "lead mt-6 max-w-[42rem] [.on-dark_&]:text-white/75",
+          rest.length ? "text-ink" : "text-steel",
+        )}
+      >
+        {lead}
+      </p>
+      {rest.length ? (
+        <div className="mt-6 max-w-[35.5rem] space-y-5 text-pretty text-[1.0625rem] leading-[1.7] text-steel [.on-dark_&]:text-white/75">
+          {rest.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
       ) : null}
