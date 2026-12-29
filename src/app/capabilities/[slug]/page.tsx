@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 
 import { Contact } from "@/components/home/sections";
 import { PageHero, Section, SectionHeading, SectionIntro, Steps } from "@/components/page-parts";
-import { VehiclesBand } from "@/components/vehicles-band";
+import { VehiclesAside } from "@/components/vehicles-band";
 import { solutionPhotos } from "@/content/photos";
 import { howWeDeliver, solutionAreas } from "@/content/site";
 
@@ -45,7 +45,12 @@ export default async function SolutionAreaPage({ params }: Props) {
       </PageHero>
 
       <Section tone="mist">
-        <SectionIntro kicker={area.name} title="Capability Overview" paragraphs={area.overview} />
+        <SectionIntro
+          kicker={area.name}
+          title="Capability Overview"
+          paragraphs={area.overview}
+          aside={<VehiclesAside />}
+        />
       </Section>
 
       <Section>
@@ -68,8 +73,6 @@ export default async function SolutionAreaPage({ params }: Props) {
           {area.services.length % 2 ? <li aria-hidden className="hidden bg-white sm:block lg:hidden" /> : null}
         </ul>
       </Section>
-
-      <VehiclesBand />
 
       <Section tone="ink">
         <SectionHeading kicker="How we deliver" title="The same five steps on every engagement" />

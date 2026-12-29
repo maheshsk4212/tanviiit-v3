@@ -165,31 +165,38 @@ export function SectionHeading({
 }
 
 /**
- * A section heading with running text, always stacked: heading, then text
- * directly under it at a readable line length. Set side by side, a long
- * heading wrapped to four lines and left the text floating beside it.
+ * A section heading with running text, laid out so neither half of the page
+ * sits empty while lines stay at 65 to 75 characters:
  *
- * One column, read top to bottom, at 65 to 75 characters a line. The first
- * paragraph leads at a larger size; any others follow as body text.
+ *  - with an `aside`, the text runs down the left and the aside fills the
+ *    right. Use this for longer text.
+ *  - without one, the heading is on the left and the text on the right. Use
+ *    this only for short text, or the space under the heading shows.
+ *
+ * The kicker sits above both columns, so their tops line up.
  */
 export function SectionIntro({
   kicker,
   title,
   paragraphs,
+  aside,
+  children,
 }: {
   kicker?: string;
   title: string;
   paragraphs: readonly string[];
+  aside?: React.ReactNode;
+  /** Shown under the text, such as a link. */
+  children?: React.ReactNode;
 }) {
   const [lead, ...rest] = paragraphs;
 
-  return (
-    <div>
-      {kicker ? <p className="kicker">{kicker}</p> : null}
-      <h2 className={cn("h-section max-w-[66rem]", kicker && "mt-4")}>{title}</h2>
+  const heading = <h2 className="h-section">{title}</h2>;
+  const text = (
+    <>
       <p
         className={cn(
-          "lead mt-6 max-w-[42rem] [.on-dark_&]:text-white/75",
+          "lead max-w-[42rem] [.on-dark_&]:text-white/75",
           rest.length ? "text-ink" : "text-steel",
         )}
       >
@@ -202,6 +209,33 @@ export function SectionIntro({
           ))}
         </div>
       ) : null}
+      {children}
+    </>
+  );
+
+  return (
+    <div>
+      {kicker ? <p className="kicker mb-4">{kicker}</p> : null}
+      {aside ? (
+        <div className="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+          <div>
+            {heading}
+            <div className="mt-6">{text}</div>
+          </div>
+          <div className="lg:pt-2">{aside}</div>
+        </div>
+      ) : (
+        <div
+          className={cn(
+            "grid gap-x-16 gap-y-6",
+            // A long heading needs the wider column, or it stacks up in short lines.
+            title.length > 60 ? "lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]" : "lg:grid-cols-2",
+          )}
+        >
+          {heading}
+          <div className="lg:pt-1.5">{text}</div>
+        </div>
+      )}
     </div>
   );
 }

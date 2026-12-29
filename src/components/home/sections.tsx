@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 
 import earth from "@/assets/photos/earth.jpg";
+import handshake from "@/assets/photos/handshake.jpg";
 import team from "@/assets/photos/team.jpg";
 import { CopyValue } from "@/components/copy-value";
 import { CustomerMarquee } from "@/components/customer-marquee";
@@ -45,11 +46,24 @@ export function Approach() {
           kicker="Why Tanvi IT"
           title="A partner measured by your mission, not by the task order"
           paragraphs={[homeHero.statement, ...valueProposition]}
-        />
-        <Link href="/about" className="link-draw mt-8 text-federal">
-          Read our story
-          <ArrowRight aria-hidden className="size-4" />
-        </Link>
+          aside={
+            <div className="relative aspect-[16/10] overflow-hidden rounded-lg lg:aspect-auto lg:h-full">
+              <Image
+                src={handshake}
+                alt="Two people shaking hands across a desk"
+                fill
+                placeholder="blur"
+                sizes="(min-width: 1024px) 38vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          }
+        >
+          <Link href="/about" className="link-draw mt-8 text-federal">
+            Read our story
+            <ArrowRight aria-hidden className="size-4" />
+          </Link>
+        </SectionIntro>
 
         <div className="mt-20 border-t border-line pt-6">
           <CustomerMarquee label="Organizations our teams have delivered for" customers={customers} />

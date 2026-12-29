@@ -8,7 +8,7 @@ import { Contact } from "@/components/home/sections";
 import { PageHero, Section, SectionHeading, SectionIntro, Steps } from "@/components/page-parts";
 import { VehiclesBand } from "@/components/vehicles-band";
 import { solutionPhotos } from "@/content/photos";
-import { capabilitiesHero, howWeDeliver, outcomes, solutionAreas } from "@/content/site";
+import { capabilitiesHero, heroFacts, howWeDeliver, outcomes, solutionAreas } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Capabilities",
@@ -49,6 +49,16 @@ export default function CapabilitiesPage() {
           kicker="Solution areas"
           title="Eight areas, from the first line of code to the last test"
           paragraphs={[capabilitiesHero.statement]}
+          aside={
+            <dl className="grid h-full grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line">
+              {heroFacts.map((fact) => (
+                <div key={fact.label} className="flex flex-col-reverse justify-end gap-2 bg-white p-6 lg:p-7">
+                  <dt className="leading-snug text-steel">{fact.label}</dt>
+                  <dd className="display text-[clamp(2rem,1.4rem+1.6vw,3rem)] tabular-nums">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          }
         />
 
         <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
