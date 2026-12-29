@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 
 import orbit from "@/assets/photos/hero/orbit.jpg";
 import { Contact } from "@/components/home/sections";
-import { PageHero, Section, SectionHeading, Steps } from "@/components/page-parts";
+import { PageHero, Section, SectionHeading, SectionIntro, Steps } from "@/components/page-parts";
 import { VehiclesBand } from "@/components/vehicles-band";
 import { solutionPhotos } from "@/content/photos";
 import { capabilitiesHero, howWeDeliver, outcomes, solutionAreas } from "@/content/site";
@@ -22,6 +22,9 @@ export const metadata: Metadata = {
  * description) rather than being repeated on screen.
  */
 const heroLead = capabilitiesHero.supporting.split(/(?<=\.)\s+/)[0];
+
+/** The client's statement is two long sentences, set as two columns. */
+const statementColumns = capabilitiesHero.statement.split(/(?<=\.)\s+/);
 
 export default function CapabilitiesPage() {
   return (
@@ -45,16 +48,11 @@ export default function CapabilitiesPage() {
       </PageHero>
 
       <Section>
-        <div className="grid items-end gap-x-16 gap-y-6 lg:grid-cols-12">
-          <SectionHeading
-            kicker="Solution areas"
-            title="Eight areas, from the first line of code to the last test"
-            className="lg:col-span-5"
-          />
-          <p className="max-w-[44rem] text-[1.0625rem] leading-[1.7] text-steel lg:col-span-7">
-            {capabilitiesHero.statement}
-          </p>
-        </div>
+        <SectionIntro
+          kicker="Solution areas"
+          title="Eight areas, from the first line of code to the last test"
+          paragraphs={statementColumns}
+        />
 
         <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {solutionAreas.map((area) => {
@@ -115,14 +113,11 @@ export default function CapabilitiesPage() {
 
       {/* Light, so the dark closing section below stands on its own. */}
       <Section id="how-we-deliver" tone="mist" className="scroll-mt-24">
-        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12">
-          <SectionHeading
-            kicker="How we deliver"
-            title="Five steps, repeated for as long as the system lives"
-            className="lg:col-span-5"
-          />
-          <Steps steps={howWeDeliver} className="lg:col-span-7" />
-        </div>
+        <SectionHeading
+          kicker="How we deliver"
+          title="Five steps, repeated for as long as the system lives"
+        />
+        <Steps steps={howWeDeliver} className="mt-14" />
       </Section>
 
       <Contact />

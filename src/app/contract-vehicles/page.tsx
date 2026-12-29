@@ -129,14 +129,8 @@ export default function ContractVehiclesPage() {
       </Section>
 
       <Section id="how-to-buy" tone="mist">
-        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12">
-          <SectionHeading
-            kicker="How to buy"
-            title="From requirement to award, on either vehicle"
-            className="lg:col-span-5"
-          />
-          <Steps steps={howToBuy} className="lg:col-span-7" />
-        </div>
+        <SectionHeading kicker="How to buy" title="From requirement to award, on either vehicle" />
+        <Steps steps={howToBuy} className="mt-14" />
       </Section>
 
       <Contact

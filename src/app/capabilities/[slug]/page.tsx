@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 
 import { Contact } from "@/components/home/sections";
-import { PageHero, Section, SectionHeading, Steps } from "@/components/page-parts";
+import { PageHero, Section, SectionHeading, SectionIntro, Steps } from "@/components/page-parts";
 import { VehiclesBand } from "@/components/vehicles-band";
 import { solutionPhotos } from "@/content/photos";
 import { howWeDeliver, solutionAreas } from "@/content/site";
@@ -45,14 +45,7 @@ export default async function SolutionAreaPage({ params }: Props) {
       </PageHero>
 
       <Section tone="mist">
-        <div className="grid gap-x-16 gap-y-8 lg:grid-cols-12">
-          <SectionHeading kicker={area.name} title="Capability Overview" className="lg:col-span-5" />
-          <div className="max-w-[44rem] space-y-5 text-[1.0625rem] leading-[1.7] text-steel lg:col-span-7">
-            {area.overview.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
+        <SectionIntro kicker={area.name} title="Capability Overview" paragraphs={area.overview} />
       </Section>
 
       <Section>

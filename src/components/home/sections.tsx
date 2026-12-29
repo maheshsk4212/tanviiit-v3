@@ -30,6 +30,7 @@ import earth from "@/assets/photos/earth.jpg";
 import team from "@/assets/photos/team.jpg";
 import { CopyValue } from "@/components/copy-value";
 import { CustomerMarquee } from "@/components/customer-marquee";
+import { SectionIntro } from "@/components/page-parts";
 import { about, capabilities, careers, contactPaths, contractNumber, customerGroups, featuredNews, homeHero, sewpVi, telHref, v2Certifications, v2Site, valueProposition, vehicleProfiles, vehiclesHeading } from "@/content/site";
 
 /* ------------------------------------------------------------------ Approach */
@@ -40,22 +41,15 @@ export function Approach() {
   return (
     <section id="approach" className="bg-white py-24 lg:py-32">
       <div className="wrap">
-        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="kicker">Why Tanvi IT</p>
-            <h2 className="h-section mt-4">A partner measured by your mission, not by the task order</h2>
-            <p className="lead mt-8 max-w-[44rem] text-ink">{homeHero.statement}</p>
-          </div>
-          <div className="space-y-5 text-[1.0625rem] leading-relaxed text-steel lg:col-span-5 lg:pt-12">
-            {valueProposition.map((paragraph) => (
-              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-            ))}
-            <Link href="/about" className="link-draw text-federal">
-              Read our story
-              <ArrowRight aria-hidden className="size-4" />
-            </Link>
-          </div>
-        </div>
+        <SectionIntro
+          kicker="Why Tanvi IT"
+          title="A partner measured by your mission, not by the task order"
+          paragraphs={[homeHero.statement, ...valueProposition]}
+        />
+        <Link href="/about" className="link-draw mt-8 text-federal">
+          Read our story
+          <ArrowRight aria-hidden className="size-4" />
+        </Link>
 
         <div className="mt-20 border-t border-line pt-6">
           <CustomerMarquee label="Organizations our teams have delivered for" customers={customers} />
@@ -404,10 +398,7 @@ export function Contact({
   return (
     <section id="contact" className="on-dark bg-ink py-24 text-white lg:py-32">
       <div className="wrap">
-        <div className="grid gap-x-16 gap-y-8 lg:grid-cols-12">
-          <h2 className="h-section lg:col-span-7">{title}</h2>
-          <p className="lead text-white/75 lg:col-span-5 lg:pt-4">{lead}</p>
-        </div>
+        <SectionIntro title={title} paragraphs={[lead]} />
 
         <ul className="mt-16 grid gap-4 lg:grid-cols-3">
           {contactPaths.map((path) => {

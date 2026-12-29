@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 import team from "@/assets/photos/team.jpg";
-import { PageHero, Section, SectionHeading } from "@/components/page-parts";
+import { PageHero, Section, SectionIntro } from "@/components/page-parts";
 import { careers, employeeBenefits } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -54,14 +54,7 @@ export default function CareersPage() {
       </PageHero>
 
       <Section id="benefits">
-        <div className="grid gap-x-16 gap-y-8 lg:grid-cols-12">
-          <SectionHeading kicker="Benefits" title={employeeBenefits.headline} className="lg:col-span-5" />
-          <div className="space-y-5 text-[1.0625rem] leading-[1.75] text-steel lg:col-span-7 lg:pt-10">
-            {employeeBenefits.intro.map((paragraph) => (
-              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
+        <SectionIntro kicker="Benefits" title={employeeBenefits.headline} paragraphs={employeeBenefits.intro} />
 
         <ul className="mt-14 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {employeeBenefits.items.map((item) => {
@@ -80,10 +73,10 @@ export default function CareersPage() {
       </Section>
 
       <Section tone="mist">
-        <div className="grid gap-x-16 gap-y-6 lg:grid-cols-12">
-          <SectionHeading title={employeeBenefits.investing.heading} className="lg:col-span-5" />
-          <p className="lead text-steel lg:col-span-7">{employeeBenefits.investing.body}</p>
-        </div>
+        <SectionIntro
+          title={employeeBenefits.investing.heading}
+          paragraphs={[employeeBenefits.investing.body]}
+        />
       </Section>
 
       <Section tone="ink">
